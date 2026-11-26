@@ -665,7 +665,7 @@ function startPreview(box, id, flagEl){
     const bar = wrap.querySelector(".bar b");
     const pl = new YT.Player(wrap.firstChild, {
       videoId: id, host: "https://www.youtube-nocookie.com",
-      playerVars: {autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, iv_load_policy: 3, fs: 0, origin: location.origin},
+      playerVars: {autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, iv_load_policy: 3, fs: 0},
       events: {
         onReady: e => { e.target.mute(); e.target.setPlaybackRate(FF_RATE); e.target.playVideo(); },
         onStateChange: e => {
@@ -674,7 +674,7 @@ function startPreview(box, id, flagEl){
         }
       }
     });
-    wrap._pl = pl;
+    wrap._pl = pl; wrap._t0 = Date.now();
     wrap._hop = setInterval(() => { try { const d = pl.getDuration(), t = pl.getCurrentTime(); if (!d) return;
       const nx = t + FF_HOP >= d - .5 ? 0 : t + FF_HOP; pl.seekTo(nx, true); bar.style.width = (nx / d * 100) + "%"; } catch (_) {} }, FF_EVERY);
     /* 再生開始のイベントが届かないことがあるので、状態を定期確認して表示する */
@@ -682,6 +682,7 @@ function startPreview(box, id, flagEl){
       const st = pl.getPlayerState && pl.getPlayerState();
       if (st === 1 && !wrap.classList.contains("on")) { if (pl.getPlaybackRate() !== FF_RATE) pl.setPlaybackRate(FF_RATE); wrap.classList.add("on"); }
       if (st === 0) { pl.seekTo(0, true); pl.playVideo(); }
+      if ((st === -1 || st === 5 || st === 2) && Date.now() - wrap._t0 > 1200) { pl.mute(); pl.playVideo(); }
       const d = pl.getDuration(); if (d) bar.style.width = (pl.getCurrentTime() / d * 100) + "%"; } catch (_) {} }, 200);
   }, 150);
 }
