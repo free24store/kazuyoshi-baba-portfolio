@@ -743,7 +743,7 @@ function updRing(){
     if (Math.abs(vel) > .05) { rot += vel; vel *= .95; target = Math.round(rot / step) * step; }
     else {
       vel = 0;
-      if (!hoverStage && !reduce && performance.now() - lastInteract > 1300) { target -= step; lastInteract = performance.now(); }
+      if (!hoverStage && !reduce && performance.now() - lastInteract > 1300) { target += step; lastInteract = performance.now(); }
       rot += (target - rot) * .2;
     }
   }
