@@ -265,7 +265,7 @@ footer a:hover{color:var(--ink)}
   .sec-head>div{flex:1 1 100%;min-width:0}
   .sec-head>div:last-child{justify-items:start!important}
   .about h3{font-size:7.5vw;white-space:nowrap}
-  .cta h2{font-size:13vw!important;white-space:nowrap}
+  .cta h2{font-size:13vw;white-space:nowrap}
   .cta h2 span{display:inline}
   .hero{min-height:0}
   .hero-inner{padding-bottom:28px}
@@ -281,8 +281,8 @@ footer a:hover{color:var(--ink)}
   .pillar{padding:12px 14px;gap:12px;grid-template-columns:44px 1fr}
   .pillar i{width:44px;height:44px;font-size:1.3rem}
   section{padding-block:40px}
-  .cta h2{font-size:3.4rem}
   .autoscroll{padding:11px 16px;font-size:.8rem}
+  footer{padding-bottom:96px}
   .hero{height:auto}
   .hero-inner{position:relative;grid-template-columns:1fr;padding-top:calc(60px + 230vw / 3 * .82)}
   .hero h1{font-size:clamp(2.8rem,14vw,4.4rem)}
@@ -877,7 +877,7 @@ const fitHeads = () => {
     el.style.fontSize = "";
     if (innerWidth > 860) return;
     let fs = parseFloat(getComputedStyle(el).fontSize);
-    while (el.scrollWidth > el.clientWidth + 1 && fs > 14) { fs -= .5; el.style.fontSize = fs + "px"; }
+    while (el.scrollWidth > el.clientWidth - 8 && fs > 14) { fs -= .5; el.style.fontSize = fs + "px"; } /* 影の分も余裕を持たせる */
   });
 };
 fitHeads(); addEventListener("resize", fitHeads);
