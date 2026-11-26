@@ -507,524 +507,716 @@ footer a:hover{color:var(--ink)}
 </footer>
 
 <script>
+/* 古いiOS向けの補助 */
+if (!String.prototype.replaceAll) String.prototype.replaceAll = function (a, b) { return this.split(a).join(b); };
+if (!window.IntersectionObserver) window.IntersectionObserver = function (cb) {
+  this.observe = function (el) { setTimeout(function () { cb([{ isIntersecting: true, target: el }]); }, 60); };
+  this.unobserve = function () {}; this.disconnect = function () {};
+};
 {
-/* ===== 動画データ（YouTube RSS より取得：2026-11-26 時点）=====
-   新しい動画を追加する時は、この配列の先頭に {id, vol, date, views} を1行足すだけです。
-   横長の通常動画（Shortsではない）は wide:true を付けます。 */
-const UPDATED = "2026.11.26";
-const VIDEOS = [
-  {id:"2rz7nULhiPM", vol:15, date:"2026-11-25", views:270},
-  {id:"uKu3SjmR3Zc", vol:14, date:"2026-11-24", views:261},
-  {id:"g-XzKz6Trjw", vol:13, date:"2026-11-23", views:188},
-  {id:"lUVWaTvNE2k", vol:12, date:"2026-11-22", views:301},
-  {id:"-6ZyLgoX6nE", vol:11, date:"2026-11-21", views:388},
-  {id:"Np5HXZZRjIA", vol:10, date:"2026-11-18", views:440},
-  {id:"rtPlKiw9moU", vol:9,  date:"2026-11-17", views:17},
-  {id:"bXQbudi94u8", vol:8,  date:"2026-11-17", views:246},
-  {id:"N1fm3thPNhs", vol:7,  date:"2026-11-16", views:284},
-  {id:"OmpoVbx9GfA", vol:6,  date:"2026-11-15", views:32},
-  {id:"9r1_kE2AF9Q", vol:5,  date:"2026-11-14", views:308},
-  {id:"O3q1aNInnrk", vol:4,  date:"2026-11-13", views:393},
-  {id:"st5qaqjNDg0", vol:3,  date:"2026-11-12", views:794},
-  {id:"lo3hgZd7iu8", vol:2,  date:"2026-11-11", views:86},
-  {id:"nCSwaM1-KEY", vol:1,  date:"2026-11-10", views:120, wide:true}
-];
-
-const I = {
-  x:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20z"/></svg>',
-  ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>',
-  tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.3v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8z"/></svg>',
-  yt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg>',
-  award:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/></svg>',
-  flask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></svg>',
-  sum:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>',
-  music:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
-  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
-  ai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M9.5 15l1.5-6h2l1.5 6M10 13h4"/></svg>'
-};
-const LINKS = [
-  {group:"PSYCHEDELIC ART MOVIE", items:[
-    {t:"X", u:"https://x.com/kazuyoshi_baba", i:"x"},
-    {t:"Instagram", u:"https://www.instagram.com/kazuyoshi_baba", i:"ig"},
-    {t:"TikTok", u:"https://www.tiktok.com/@kazuyoshi_baba", i:"tt"},
-    {t:"YouTube", u:"https://www.youtube.com/@kazuyoshi_baba", i:"yt"}
-  ]},
-  {group:"CREATIVE", items:[
-    {t:"AWARD", u:"https://awrd.com/creatives/user/19343", i:"award"}
-  ]},
-  {group:"BUSINESS & PROJECTS", items:[
-    {t:"SOMME", u:"https://somme.shop/", i:"sum"},
-    {t:"F24s", u:"https://somme.shop/F24s/", i:"flask"},
-    {t:"GAD", u:"https://www.youtube.com/@GADproject_1", i:"music"},
-    {t:"YB Intelligence", tj:"YBインテリジェンス", u:"https://yb-hp.vercel.app", i:"ai"}
-  ]}
-];
-
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-const WIDE = new Set(VIDEOS.filter(v => v.wide).map(v => v.id));
-const ytUrl = v => v.wide ? `https://www.youtube.com/watch?v=${v.id}` : `https://www.youtube.com/shorts/${v.id}`;
-const thumb = (id, q) => `https://i.ytimg.com/vi/${id}/${q || (WIDE.has(id) ? "hq720" : "oar2")}.jpg`;
-const fmt = n => n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "K" : String(n);
-const playIcon = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
-const reduce = false; /* 演出は常に有効にする */
-const AMP = matchMedia("(prefers-reduced-motion:reduce)").matches ? .5 : 1; /* 視差効果を減らす設定では動きを半分に */
-const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
-const fallback = img => {
-  const swap = () => { if (img.dataset.fb) return; img.dataset.fb = 1; img.src = thumb(img.dataset.id, "hqdefault"); };
-  img.onerror = swap;
-  img.onload = () => { if (img.naturalWidth <= 120) swap(); }; /* YouTubeの灰色ダミー画像を検知 */
-};
-
-/* ===== 入力（マウス）を滑らかに ===== */
-const ptr = {x: 0, y: 0, sx: 0, sy: 0, active: false};
-addEventListener("pointermove", e => {
-  if (e.pointerType !== "mouse") return;
-  ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = e.clientY / innerHeight * 2 - 1; ptr.active = true;
-}, {passive: true});
-
-/* ===== 背景：動くサイケデリックな煙（WebGL シェーダー） ===== */
-const smoke = $("#smoke");
-let gl = null; try { gl = smoke.getContext("webgl", {antialias: false, powerPreference: "low-power"}); } catch (_) {}
-let drawSmoke = () => {};
-const initSmoke = () => {
-  const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
-  const fs = `precision mediump float;
-uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
- return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float v=0.,a=.5;mat2 R=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){v+=a*n(p);p=R*p*2.02;a*=.5;}return v;}
-vec3 pal(float x){return .55+.45*cos(6.2831*(x+vec3(0.,.33,.67)));}
-void main(){
- vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;
- vec2 p=uv*2.2+vec2(0.,s*.35)+m*.25;
- vec2 q=vec2(fbm(p+t*.06),fbm(p+vec2(5.2,1.3)-t*.05));
- vec2 w=vec2(fbm(p+3.5*q+vec2(1.7,9.2)+t*.09),fbm(p+3.5*q+vec2(8.3,2.8)-t*.07));
- float f=fbm(p+3.8*w);
- vec3 c=pal(f*1.3+length(w)*.9+t*.025+s*.08);
- c=mix(c,vec3(1.,.2,.85),.18*smoothstep(.6,1.,w.x));
- float wisp=pow(smoothstep(.3,.9,f)*(.45+.9*w.y*w.y),1.35);
- vec3 col=c*wisp*1.75+vec3(.55,.2,1.)*.12*q.y+vec3(.05,.03,.1);
- col*=1.-.4*dot(uv*.75,uv*.75);
- gl_FragColor=vec4(col,1.);
-}`;
-  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
-  const pr = gl.createProgram();
-  gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
-  if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
-    gl.useProgram(pr);
-    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = k => gl.getUniformLocation(pr, k); const ur = U("r"), ut = U("t"), um = U("m"), us = U("s");
-    const SCALE = Math.min(devicePixelRatio || 1, 2) * (innerWidth < 700 ? .32 : .5); /* 低解像度で描いて引き伸ばす（軽量化） */
-    /* iPhoneはスクロールでアドレスバーが伸縮するたびにresizeが来るので、大きく変わった時だけ作り直す */
-    const size = () => { const w = Math.max(2, innerWidth * SCALE | 0), hgt = Math.max(2, innerHeight * SCALE | 0);
-      if (Math.abs(w - smoke.width) > 4 || Math.abs(hgt - smoke.height) > 40) { smoke.width = w; smoke.height = hgt; gl.viewport(0, 0, w, hgt); } };
-    smoke.width = smoke.height = 0; size(); addEventListener("resize", size);
-    drawSmoke = time => {
-      gl.uniform2f(ur, smoke.width, smoke.height); gl.uniform1f(ut, time);
-      gl.uniform2f(um, ptr.sx, -ptr.sy); gl.uniform1f(us, scrollY / innerHeight);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    };
-    return true;
-  }
-  return false;
-};
-let smokeOK = false; try { smokeOK = !!gl && initSmoke(); } catch (_) {}
-if (smokeOK) {
-  /* メモリ不足などで描画が止まっても、自動で描き直す */
-  smoke.addEventListener("webglcontextlost", e => { e.preventDefault(); drawSmoke = () => {}; });
-  smoke.addEventListener("webglcontextrestored", () => { try { initSmoke(); } catch (_) {} });
-} else smoke.remove();
-if (!smoke.isConnected) document.body.insertAdjacentHTML("afterbegin", '<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>');
-
-/* ===== 奥行きのある光の粒（手前ほど大きく速く、ボケる） ===== */
-const dust = $("#dust"), dc = dust.getContext("2d");
-const COLS = ["255,43,214", "25,227,255", "182,255,46", "255,178,26", "139,61,255", "255,255,255"];
-const sprites = COLS.map(c => { const s = document.createElement("canvas"); s.width = s.height = 64; const x = s.getContext("2d");
-  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, `rgba(${c},1)`); g.addColorStop(.25, `rgba(${c},.55)`); g.addColorStop(1, `rgba(${c},0)`);
-  x.fillStyle = g; x.fillRect(0, 0, 64, 64); return s; });
-let parts = [];
-const sizeDust = () => {
-  const dpr = Math.min(devicePixelRatio || 1, 2); dust.width = innerWidth * dpr; dust.height = innerHeight * dpr; dc.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const N = innerWidth < 700 ? 34 : 64;
-  parts = Array.from({length: N}, () => { const z = Math.random() ** 1.6 * 2.2 + .25;
-    return {x: Math.random() * innerWidth, y: Math.random() * innerHeight, z, c: sprites[Math.random() * sprites.length | 0], ph: Math.random() * 6.28, v: .15 + Math.random() * .35}; });
-};
-sizeDust(); addEventListener("resize", sizeDust);
-const drawDust = time => {
-  dc.clearRect(0, 0, innerWidth, innerHeight);
-  const H = innerHeight + 120;
-  for (const p of parts) {
-    p.y -= p.v * p.z * .6;
-    const x = p.x + ptr.sx * p.z * 30 + Math.sin(time * .5 + p.ph) * 12 * p.z;
-    const y = ((p.y - scrollY * p.z * .45) % H + H) % H - 60 + ptr.sy * p.z * 18;
-    const r = 3 + p.z * p.z * 9;
-    dc.globalAlpha = p.z > 1.6 ? .22 : .25 + .45 * Math.min(p.z, 1) * (.6 + .4 * Math.sin(time * 2 + p.ph));
-    dc.drawImage(p.c, x - r, y - r, r * 2, r * 2);
-  }
-  dc.globalAlpha = 1;
-};
-
-/* ===== ファーストビュー：10層パララックス ===== */
-const hero = $("#top");
-let heroH = hero.offsetHeight; addEventListener("resize", () => heroH = hero.offsetHeight);
-let tiltX = 0, tiltY = 0;
-addEventListener("deviceorientation", e => { if (e.gamma == null) return; tiltX = Math.max(-1, Math.min(1, e.gamma / 25)); tiltY = Math.max(-1, Math.min(1, (e.beta - 45) / 25)); }, {passive: true});
-const updHero = time => {
-  /* 常に自動で上下左右にゆらゆら。カーソル／端末の傾きがあれば上乗せ */
-  const swx = Math.sin(time * .42) * .6 + Math.sin(time * .17 + 1.3) * .3;
-  const swy = Math.cos(time * .33) * .5 + Math.sin(time * .21 + .7) * .25;
-  const tx = swx * AMP + (ptr.active ? ptr.x * .7 : tiltX * .7);
-  const ty = swy * AMP + (ptr.active ? ptr.y * .7 : tiltY * .7);
-  if (!reduce) {
-    hero.style.setProperty("--ax", ((Math.sin(time * .38) * 26 + Math.sin(time * .13) * 10) * AMP).toFixed(2));
-    hero.style.setProperty("--ay", ((Math.cos(time * .31) * 14 + Math.sin(time * .19 + 2) * 6) * AMP).toFixed(2));
-    hero.style.setProperty("--ar", (Math.sin(time * .23) * .8 * AMP).toFixed(3));
-  }
-  ptr.sx += (tx - ptr.sx) * .06; ptr.sy += (ty - ptr.sy) * .06;
-  const p = Math.min(1, Math.max(0, scrollY / heroH));
-  if (p < 1) { hero.style.setProperty("--mx", ptr.sx.toFixed(4)); hero.style.setProperty("--my", ptr.sy.toFixed(4)); hero.style.setProperty("--p", p.toFixed(4)); }
-};
-
-/* ===== 共通：カーソルで傾く立体パネル＋光の反射 ===== */
-function tilt(el, max = 12){
-  if (!fine || reduce || el._tilt) return; el._tilt = 1;
-  el.addEventListener("pointermove", e => {
-    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    el.style.setProperty("--ry", `${(x - .5) * max}deg`); el.style.setProperty("--rx", `${(.5 - y) * max}deg`);
-    el.style.setProperty("--ryn", (x - .5) * 2); el.style.setProperty("--rxn", (.5 - y) * 2);
-    el.style.setProperty("--gx", `${x * 100}%`); el.style.setProperty("--gy", `${y * 100}%`);
-  });
-  el.addEventListener("pointerleave", () => { ["--rx", "--ry"].forEach(k => el.style.setProperty(k, "0deg")); ["--rxn", "--ryn"].forEach(k => el.style.setProperty(k, 0)); });
-}
-$$(".tilt").forEach(el => tilt(el, 10));
-
-/* portrait：カーソル位置で層がずれる */
-const portrait = $("#portrait"), about = $("#about");
-if (fine && !reduce) about.addEventListener("pointermove", e => {
-  const r = portrait.getBoundingClientRect();
-  portrait.style.setProperty("--px", Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / r.width)));
-  portrait.style.setProperty("--py", Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / r.height)));
-});
-about.addEventListener("pointerleave", () => { portrait.style.setProperty("--px", 0); portrait.style.setProperty("--py", 0); });
-
-
-/* ===== 言語切り替え（英語がメイン／日本語） ===== */
-const JA = {
-  lead: "サイケデリックに浸り、異次元に旅立とう。<br>没入型ビジュアルシリーズ「Psychedelic Trip」を毎日のように更新中。<br class=\"pc\">ひとりフリーランスとして、映像・Web・事業をつくっています。",
-  viewWorks: "作品を見る", watchAll: "YouTubeですべて見る",
-  name: "馬場和義 - <span class=\"en\">Kazuyoshi Baba</span>",
-  about1: "Webマーケターとして活動する、ひとりフリーランス。",
-  about2: "会社員から独立して約15年。映像・Web・事業づくりを横断しながら、「ひとりでもここまでできる」を実験しています。",
-  p1: "没入型サイケデリック映像を発信", p2: "各地のラーメンを食べ歩くショート動画", p3: "会社員からの独立・フリーランスの始め方を学ぶスクール",
-  linksSub: "SNS、作品、そして手がけている事業・プロジェクト。",
-  ctaSub: "新しいエピソードを見逃さないように、チャンネル登録をお願いします。",
-  subscribe: "チャンネル登録", somme: "SOMME トップへ", privacy: "プライバシーポリシー",
-  play: "再生", stop: "停止",
-  aYt: "YouTubeチャンネル", aTop: "ページの上部へ戻る", aRing: "作品リング。左右キーで回転", aPrev: "前へ", aNext: "次へ"
-};
-const EN = {play: "Play", stop: "Stop"};
-$$("[data-i18n]").forEach(el => EN[el.dataset.i18n] = el.innerHTML);
-$$("[data-i18n-aria]").forEach(el => EN[el.dataset.i18nAria] = el.getAttribute("aria-label"));
-let lang = "en";
-try { const saved = localStorage.getItem("kb-lang"); if (saved === "ja" || saved === "en") lang = saved; } catch (_) {}
-const T = k => (lang === "ja" ? JA : EN)[k] ?? EN[k];
-const applyLang = () => {
-  document.documentElement.lang = lang;
-  $$("[data-i18n]").forEach(el => el.innerHTML = T(el.dataset.i18n));
-  $$("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", T(el.dataset.i18nAria)));
-  $("#autoLabel").textContent = T(typeof autoScroll !== "undefined" && autoScroll ? "stop" : "play");
-  $("#langBtn").setAttribute("aria-label", lang === "ja" ? "Switch to English" : "日本語に切り替え");
-  if (typeof renderLinks === "function") renderLinks();
-  if (typeof fitHeads === "function") requestAnimationFrame(fitHeads);
-};
-$("#langBtn").addEventListener("click", () => {
-  lang = lang === "en" ? "ja" : "en";
-  try { localStorage.setItem("kb-lang", lang); } catch (_) {}
-  applyLang();
-});
-
-/* ===== marquee / stats / featured ===== */
-const words = ["Psychedelia", "Immersive", "Another Dimension", "Trippy Visuals", "Freelance", "Kazuyoshi Baba"];
-$("#marq").innerHTML = [...words, ...words].map(w => `<span>${w}</span>`).join("");
-const latest = VIDEOS[0];
-
-/* ===== 早送りプレビュー（2倍速＋少しずつ先へ飛ばす） ===== */
-const FF_RATE = 2, FF_HOP = 3, FF_EVERY = 1100;
-let ytReady = null;
-const loadYT = () => ytReady || (ytReady = new Promise(res => {
-  if (window.YT && YT.Player) return res();
-  const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev(); res(); };
-  const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
-}));
-function startPreview(box, id, flagEl){
-  if (!box || box._pending || box.querySelector(".pv")) return;
-  box._pending = true;
-  box._pvTimer = setTimeout(async () => {
-    box._pending = false;
-    const wrap = document.createElement("div"); wrap.className = "pv";
-    wrap.innerHTML = '<div></div><span class="ff en">▶▶ FAST FORWARD</span><i class="bar"><b></b></i>';
-    box.appendChild(wrap); (flagEl || box).classList.add("playing");
-    await loadYT();
-    if (!wrap.isConnected) return;
-    const bar = wrap.querySelector(".bar b");
-    const pl = new YT.Player(wrap.firstChild, {
-      videoId: id,
-      playerVars: {autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, iv_load_policy: 3, fs: 0},
-      events: {
-        onReady: e => { e.target.mute(); e.target.setPlaybackRate(FF_RATE); e.target.playVideo(); },
-        onStateChange: e => {
-          if (e.data === YT.PlayerState.PLAYING && !wrap.classList.contains("on")) setTimeout(() => wrap.classList.add("on"), 250);
-          if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(0, true); e.target.playVideo(); }
+  let tilt2 = function(el, max = 12) {
+    if (!fine || reduce || el._tilt) return;
+    el._tilt = 1;
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.setProperty("--ry", "".concat((x - 0.5) * max, "deg"));
+      el.style.setProperty("--rx", "".concat((0.5 - y) * max, "deg"));
+      el.style.setProperty("--ryn", (x - 0.5) * 2);
+      el.style.setProperty("--rxn", (0.5 - y) * 2);
+      el.style.setProperty("--gx", "".concat(x * 100, "%"));
+      el.style.setProperty("--gy", "".concat(y * 100, "%"));
+    });
+    el.addEventListener("pointerleave", () => {
+      ["--rx", "--ry"].forEach((k) => el.style.setProperty(k, "0deg"));
+      ["--rxn", "--ryn"].forEach((k) => el.style.setProperty(k, 0));
+    });
+  }, startPreview2 = function(box, id, flagEl) {
+    if (!box || box._pending || box.querySelector(".pv")) return;
+    box._pending = true;
+    box._pvTimer = setTimeout(async () => {
+      box._pending = false;
+      const wrap = document.createElement("div");
+      wrap.className = "pv";
+      wrap.innerHTML = '<div></div><span class="ff en">▶▶ FAST FORWARD</span><i class="bar"><b></b></i>';
+      box.appendChild(wrap);
+      (flagEl || box).classList.add("playing");
+      await loadYT();
+      if (!wrap.isConnected) return;
+      const bar = wrap.querySelector(".bar b");
+      const pl = new YT.Player(wrap.firstChild, {
+        videoId: id,
+        playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, iv_load_policy: 3, fs: 0 },
+        events: {
+          onReady: (e) => {
+            e.target.mute();
+            e.target.setPlaybackRate(FF_RATE);
+            e.target.playVideo();
+          },
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.PLAYING && !wrap.classList.contains("on")) setTimeout(() => wrap.classList.add("on"), 250);
+            if (e.data === YT.PlayerState.ENDED) {
+              e.target.seekTo(0, true);
+              e.target.playVideo();
+            }
+          }
         }
+      });
+      wrap._pl = pl;
+      wrap._t0 = Date.now();
+      const ifr = wrap.querySelector("iframe");
+      if (ifr) ifr.addEventListener("load", () => setTimeout(() => wrap.classList.add("on"), 1200));
+      setTimeout(() => wrap.classList.add("on"), 2500);
+      wrap._hop = setInterval(() => {
+        try {
+          const d = pl.getDuration(), t = pl.getCurrentTime();
+          if (!d) return;
+          const nx = t + FF_HOP >= d - 0.5 ? 0 : t + FF_HOP;
+          pl.seekTo(nx, true);
+          bar.style.width = nx / d * 100 + "%";
+        } catch (_) {
+        }
+      }, FF_EVERY);
+      wrap._tick = setInterval(() => {
+        try {
+          const st = pl.getPlayerState && pl.getPlayerState();
+          if (st === 1 && !wrap.classList.contains("on")) {
+            if (pl.getPlaybackRate() !== FF_RATE) pl.setPlaybackRate(FF_RATE);
+            wrap.classList.add("on");
+          }
+          if (st === 0) {
+            pl.seekTo(0, true);
+            pl.playVideo();
+          }
+          if ((st === -1 || st === 5 || st === 2) && Date.now() - wrap._t0 > 1200) {
+            pl.mute();
+            pl.playVideo();
+          }
+          const d = pl.getDuration();
+          if (d) bar.style.width = pl.getCurrentTime() / d * 100 + "%";
+        } catch (_) {
+        }
+      }, 200);
+    }, 150);
+  }, stopPreview2 = function(box, flagEl) {
+    if (!box) return;
+    clearTimeout(box._pvTimer);
+    box._pending = false;
+    (flagEl || box).classList.remove("playing");
+    const pv = box.querySelector(".pv");
+    if (!pv) return;
+    clearInterval(pv._hop);
+    clearInterval(pv._tick);
+    pv.classList.remove("on");
+    setTimeout(() => {
+      try {
+        pv._pl && pv._pl.destroy();
+      } catch (_) {
+      }
+      pv.remove();
+    }, 400);
+  }, layoutRing2 = function() {
+    const cw = ring.offsetWidth || 200;
+    step = 360 / list.length;
+    R = Math.round(cw / 2 / Math.tan(Math.PI / list.length) + cw * 0.28);
+    [...ring.children].forEach((c, i) => c.style.transform = "rotateY(".concat(i * step, "deg) translateZ(").concat(R, "px)"));
+  }, render2 = function() {
+    $$("#works .card-in").forEach((c) => stopPreview2(c));
+    if (mode === "ring") {
+      ring.innerHTML = list.map(cardHTML).join("");
+      grid.innerHTML = "";
+      rot = target = 0;
+      vel = 0;
+      frontIdx = -1;
+      layoutRing2();
+    } else {
+      grid.innerHTML = list.map(cardHTML).join("");
+      ring.innerHTML = "";
+      $$("#grid .card").forEach((c, i) => {
+        c.classList.add("reveal");
+        c.style.transitionDelay = "".concat(Math.min(i, 8) * 60, "ms");
+        io.observe(c);
+      });
+    }
+    $$("#works img[data-id]").forEach(fallback);
+    $$("#works .card-in").forEach((el) => tilt2(el, 12));
+  }, updRing2 = function() {
+    if (mode !== "ring" || !ring.children.length) return;
+    if (!dragging) {
+      if (Math.abs(vel) > 0.05) {
+        rot += vel;
+        vel *= 0.95;
+        target = Math.round(rot / step) * step;
+      } else {
+        vel = 0;
+        if (!hoverStage && !reduce && performance.now() - lastInteract > 1300) {
+          target += step;
+          lastInteract = performance.now();
+        }
+        rot += (target - rot) * 0.2;
+      }
+    }
+    ring.style.transform = "translateZ(".concat(-R, "px) rotateX(-7deg) rotateY(").concat(rot, "deg)");
+    let best = 1e9, bi = 0;
+    [...ring.children].forEach((c, i) => {
+      const rel = norm(i * step + rot), a = Math.abs(rel);
+      if (a < best) {
+        best = a;
+        bi = i;
+      }
+      const k = (1 + Math.cos(rel * Math.PI / 180)) / 2;
+      c.style.opacity = (0.18 + 0.82 * k ** 1.4).toFixed(3);
+      c.style.pointerEvents = a > 75 ? "none" : "";
+    });
+    if (bi !== frontIdx) {
+      const pf = ring.children[frontIdx];
+      if (pf) {
+        pf.classList.remove("front");
+        if (!fine) stopPreview2(pf.querySelector(".card-in"));
+      }
+      frontIdx = bi;
+      const f = ring.children[bi];
+      if (f) {
+        f.classList.add("front");
+        $("#ringLabel").textContent = "VOL.".concat(list[bi].vol, "  ·  ").concat(bi + 1, " / ").concat(list.length);
+      }
+    }
+    if (!fine && !reduce && !dragging && Math.abs(target - rot) < 0.5 && isVisible(stage)) {
+      const f = ring.children[frontIdx];
+      if (f) startPreview2(f.querySelector(".card-in"), f.dataset.id);
+    }
+  }, renderLinks2 = function() {
+    $("#linksWrap").innerHTML = LINKS.map((g) => '\n  <div class="lgroup reveal in"><h4>'.concat(g.group, '</h4><div class="lgrid">\n    ').concat(g.items.map((l) => '<a class="lk tilt" href="'.concat(l.u, '" target="_blank" rel="noopener"><span class="ic">').concat(I[l.i], '</span><span class="tx"><b>').concat(lang === "ja" && l.tj ? l.tj : l.t, "</b><small>").concat(hostOf(l.u), "</small></span>").concat(arrow, '<span class="glare"></span></a>')).join(""), "\n  </div></div>")).join("");
+    $$("#linksWrap .tilt").forEach((el) => tilt2(el, 14));
+  };
+  var tilt = tilt2, startPreview = startPreview2, stopPreview = stopPreview2, layoutRing = layoutRing2, render = render2, updRing = updRing2, renderLinks = renderLinks2;
+  const UPDATED = "2026.11.26";
+  const VIDEOS = [
+    { id: "2rz7nULhiPM", vol: 15, date: "2026-11-25", views: 270 },
+    { id: "uKu3SjmR3Zc", vol: 14, date: "2026-11-24", views: 261 },
+    { id: "g-XzKz6Trjw", vol: 13, date: "2026-11-23", views: 188 },
+    { id: "lUVWaTvNE2k", vol: 12, date: "2026-11-22", views: 301 },
+    { id: "-6ZyLgoX6nE", vol: 11, date: "2026-11-21", views: 388 },
+    { id: "Np5HXZZRjIA", vol: 10, date: "2026-11-18", views: 440 },
+    { id: "rtPlKiw9moU", vol: 9, date: "2026-11-17", views: 17 },
+    { id: "bXQbudi94u8", vol: 8, date: "2026-11-17", views: 246 },
+    { id: "N1fm3thPNhs", vol: 7, date: "2026-11-16", views: 284 },
+    { id: "OmpoVbx9GfA", vol: 6, date: "2026-11-15", views: 32 },
+    { id: "9r1_kE2AF9Q", vol: 5, date: "2026-11-14", views: 308 },
+    { id: "O3q1aNInnrk", vol: 4, date: "2026-11-13", views: 393 },
+    { id: "st5qaqjNDg0", vol: 3, date: "2026-11-12", views: 794 },
+    { id: "lo3hgZd7iu8", vol: 2, date: "2026-11-11", views: 86 },
+    { id: "nCSwaM1-KEY", vol: 1, date: "2026-11-10", views: 120, wide: true }
+  ];
+  const I = {
+    x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20z"/></svg>',
+    ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    tt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.3v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8z"/></svg>',
+    yt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg>',
+    award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/></svg>',
+    flask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></svg>',
+    sum: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>',
+    music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
+    ai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M9.5 15l1.5-6h2l1.5 6M10 13h4"/></svg>'
+  };
+  const LINKS = [
+    { group: "PSYCHEDELIC ART MOVIE", items: [
+      { t: "X", u: "https://x.com/kazuyoshi_baba", i: "x" },
+      { t: "Instagram", u: "https://www.instagram.com/kazuyoshi_baba", i: "ig" },
+      { t: "TikTok", u: "https://www.tiktok.com/@kazuyoshi_baba", i: "tt" },
+      { t: "YouTube", u: "https://www.youtube.com/@kazuyoshi_baba", i: "yt" }
+    ] },
+    { group: "CREATIVE", items: [
+      { t: "AWARD", u: "https://awrd.com/creatives/user/19343", i: "award" }
+    ] },
+    { group: "BUSINESS & PROJECTS", items: [
+      { t: "SOMME", u: "https://somme.shop/", i: "sum" },
+      { t: "F24s", u: "https://somme.shop/F24s/", i: "flask" },
+      { t: "GAD", u: "https://www.youtube.com/@GADproject_1", i: "music" },
+      { t: "YB Intelligence", tj: "YBインテリジェンス", u: "https://yb-hp.vercel.app", i: "ai" }
+    ] }
+  ];
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const WIDE = new Set(VIDEOS.filter((v) => v.wide).map((v) => v.id));
+  const ytUrl = (v) => v.wide ? "https://www.youtube.com/watch?v=".concat(v.id) : "https://www.youtube.com/shorts/".concat(v.id);
+  const thumb = (id, q) => "https://i.ytimg.com/vi/".concat(id, "/").concat(q || (WIDE.has(id) ? "hq720" : "oar2"), ".jpg");
+  const fmt = (n) => n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : String(n);
+  const playIcon = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
+  const reduce = false;
+  const AMP = matchMedia("(prefers-reduced-motion:reduce)").matches ? 0.5 : 1;
+  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const fallback = (img) => {
+    const swap = () => {
+      if (img.dataset.fb) return;
+      img.dataset.fb = 1;
+      img.src = thumb(img.dataset.id, "hqdefault");
+    };
+    img.onerror = swap;
+    img.onload = () => {
+      if (img.naturalWidth <= 120) swap();
+    };
+  };
+  const ptr = { x: 0, y: 0, sx: 0, sy: 0, active: false };
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    ptr.x = e.clientX / innerWidth * 2 - 1;
+    ptr.y = e.clientY / innerHeight * 2 - 1;
+    ptr.active = true;
+  }, { passive: true });
+  const smoke = $("#smoke");
+  let gl = null;
+  try {
+    gl = smoke.getContext("webgl", { antialias: false, powerPreference: "low-power" });
+  } catch (_) {
+  }
+  let drawSmoke = () => {
+  };
+  const initSmoke = () => {
+    const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+    const fs = "precision mediump float;\nuniform vec2 r;uniform float t;uniform vec2 m;uniform float s;\nfloat h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);\n return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}\nfloat fbm(vec2 p){float v=0.,a=.5;mat2 R=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){v+=a*n(p);p=R*p*2.02;a*=.5;}return v;}\nvec3 pal(float x){return .55+.45*cos(6.2831*(x+vec3(0.,.33,.67)));}\nvoid main(){\n vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;\n vec2 p=uv*2.2+vec2(0.,s*.35)+m*.25;\n vec2 q=vec2(fbm(p+t*.06),fbm(p+vec2(5.2,1.3)-t*.05));\n vec2 w=vec2(fbm(p+3.5*q+vec2(1.7,9.2)+t*.09),fbm(p+3.5*q+vec2(8.3,2.8)-t*.07));\n float f=fbm(p+3.8*w);\n vec3 c=pal(f*1.3+length(w)*.9+t*.025+s*.08);\n c=mix(c,vec3(1.,.2,.85),.18*smoothstep(.6,1.,w.x));\n float wisp=pow(smoothstep(.3,.9,f)*(.45+.9*w.y*w.y),1.35);\n vec3 col=c*wisp*1.75+vec3(.55,.2,1.)*.12*q.y+vec3(.05,.03,.1);\n col*=1.-.4*dot(uv*.75,uv*.75);\n gl_FragColor=vec4(col,1.);\n}";
+    const sh = (type, src) => {
+      const o = gl.createShader(type);
+      gl.shaderSource(o, src);
+      gl.compileShader(o);
+      return o;
+    };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr);
+    if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+      gl.useProgram(pr);
+      const b = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, "p");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const U = (k) => gl.getUniformLocation(pr, k);
+      const ur = U("r"), ut = U("t"), um = U("m"), us = U("s");
+      const SCALE = Math.min(devicePixelRatio || 1, 2) * (innerWidth < 700 ? 0.32 : 0.5);
+      const size = () => {
+        const w = Math.max(2, innerWidth * SCALE | 0), hgt = Math.max(2, innerHeight * SCALE | 0);
+        if (Math.abs(w - smoke.width) > 4 || Math.abs(hgt - smoke.height) > 40) {
+          smoke.width = w;
+          smoke.height = hgt;
+          gl.viewport(0, 0, w, hgt);
+        }
+      };
+      smoke.width = smoke.height = 0;
+      size();
+      addEventListener("resize", size);
+      drawSmoke = (time) => {
+        gl.uniform2f(ur, smoke.width, smoke.height);
+        gl.uniform1f(ut, time);
+        gl.uniform2f(um, ptr.sx, -ptr.sy);
+        gl.uniform1f(us, scrollY / innerHeight);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      };
+      return true;
+    }
+    return false;
+  };
+  let smokeOK = false;
+  try {
+    smokeOK = !!gl && initSmoke();
+  } catch (_) {
+  }
+  if (smokeOK) {
+    smoke.addEventListener("webglcontextlost", (e) => {
+      e.preventDefault();
+      drawSmoke = () => {
+      };
+    });
+    smoke.addEventListener("webglcontextrestored", () => {
+      try {
+        initSmoke();
+      } catch (_) {
       }
     });
-    wrap._pl = pl; wrap._t0 = Date.now();
-    /* 操作用の接続が来なくても、読み込み完了後に表示（自動再生はURL指定で動く） */
-    const ifr = wrap.querySelector("iframe");
-    if (ifr) ifr.addEventListener("load", () => setTimeout(() => wrap.classList.add("on"), 1200));
-    setTimeout(() => wrap.classList.add("on"), 2500); /* 読み込み前のiframeは透明なのでサムネイルがそのまま見え、再生が始まると映像に切り替わる */
-    wrap._hop = setInterval(() => { try { const d = pl.getDuration(), t = pl.getCurrentTime(); if (!d) return;
-      const nx = t + FF_HOP >= d - .5 ? 0 : t + FF_HOP; pl.seekTo(nx, true); bar.style.width = (nx / d * 100) + "%"; } catch (_) {} }, FF_EVERY);
-    /* 再生開始のイベントが届かないことがあるので、状態を定期確認して表示する */
-    wrap._tick = setInterval(() => { try {
-      const st = pl.getPlayerState && pl.getPlayerState();
-      if (st === 1 && !wrap.classList.contains("on")) { if (pl.getPlaybackRate() !== FF_RATE) pl.setPlaybackRate(FF_RATE); wrap.classList.add("on"); }
-      if (st === 0) { pl.seekTo(0, true); pl.playVideo(); }
-      if ((st === -1 || st === 5 || st === 2) && Date.now() - wrap._t0 > 1200) { pl.mute(); pl.playVideo(); }
-      const d = pl.getDuration(); if (d) bar.style.width = (pl.getCurrentTime() / d * 100) + "%"; } catch (_) {} }, 200);
-  }, 150);
-}
-function stopPreview(box, flagEl){
-  if (!box) return;
-  clearTimeout(box._pvTimer); box._pending = false;
-  (flagEl || box).classList.remove("playing");
-  const pv = box.querySelector(".pv"); if (!pv) return;
-  clearInterval(pv._hop); clearInterval(pv._tick); pv.classList.remove("on");
-  setTimeout(() => { try { pv._pl && pv._pl.destroy(); } catch (_) {} pv.remove(); }, 400);
-}
-
-/* ===== WORKS：3Dリング（ドラッグで回転）＋グリッド切替 ===== */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .12});
-const works = $("#works"), stage = $("#stage"), ring = $("#ring"), grid = $("#grid");
-let list = [...VIDEOS], mode = "ring", rot = 0, vel = 0, target = 0, R = 600, step = 360 / VIDEOS.length;
-let dragging = false, moved = 0, lastX = 0, lastT = 0, hoverStage = false, lastInteract = performance.now(), frontIdx = -1;
-
-const cardHTML = (v, i) => `
-  <a class="card${v.wide ? " wide" : ""}" href="${ytUrl(v)}" target="_blank" rel="noopener" data-id="${v.id}" data-i="${i}" draggable="false">
-    <div class="card-in tilt">
-      ${v.id === latest.id ? '<span class="new">NEW</span>' : ""}
-      <img loading="lazy" draggable="false" data-id="${v.id}" src="${thumb(v.id)}" alt="Psychedelic Trip Vol.${v.vol}">
-      <span class="vol marker">${String(v.vol).padStart(2, "0")}</span>
-      <div class="mini-play">${playIcon}</div>
-      <div class="meta"><h4 class="en">Psychedelic Trip Vol.${v.vol}</h4><small>${v.date.replaceAll("-", ".")}</small></div>
-      <span class="glare"></span>
-    </div>
-  </a>`;
-
-function layoutRing(){
-  const cw = ring.offsetWidth || 200;
-  step = 360 / list.length;
-  R = Math.round((cw / 2) / Math.tan(Math.PI / list.length) + cw * .28);
-  [...ring.children].forEach((c, i) => c.style.transform = `rotateY(${i * step}deg) translateZ(${R}px)`);
-}
-function render(){
-  $$("#works .card-in").forEach(c => stopPreview(c));
-  if (mode === "ring") {
-    ring.innerHTML = list.map(cardHTML).join(""); grid.innerHTML = "";
-    rot = target = 0; vel = 0; frontIdx = -1; layoutRing();
-  } else {
-    grid.innerHTML = list.map(cardHTML).join(""); ring.innerHTML = "";
-    $$("#grid .card").forEach((c, i) => { c.classList.add("reveal"); c.style.transitionDelay = `${Math.min(i, 8) * 60}ms`; io.observe(c); });
-  }
-  $$("#works img[data-id]").forEach(fallback);
-  $$("#works .card-in").forEach(el => tilt(el, 12));
-}
-const norm = a => ((a % 360) + 540) % 360 - 180;
-const isVisible = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
-function updRing(){
-  if (mode !== "ring" || !ring.children.length) return;
-  if (!dragging) {
-    if (Math.abs(vel) > .05) { rot += vel; vel *= .95; target = Math.round(rot / step) * step; }
-    else {
-      vel = 0;
-      if (!hoverStage && !reduce && performance.now() - lastInteract > 1300) { target += step; lastInteract = performance.now(); }
-      rot += (target - rot) * .2;
+  } else smoke.remove();
+  if (!smoke.isConnected) document.body.insertAdjacentHTML("afterbegin", '<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>');
+  const dust = $("#dust"), dc = dust.getContext("2d");
+  const COLS = ["255,43,214", "25,227,255", "182,255,46", "255,178,26", "139,61,255", "255,255,255"];
+  const sprites = COLS.map((c) => {
+    const s = document.createElement("canvas");
+    s.width = s.height = 64;
+    const x = s.getContext("2d");
+    const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, "rgba(".concat(c, ",1)"));
+    g.addColorStop(0.25, "rgba(".concat(c, ",.55)"));
+    g.addColorStop(1, "rgba(".concat(c, ",0)"));
+    x.fillStyle = g;
+    x.fillRect(0, 0, 64, 64);
+    return s;
+  });
+  let parts = [];
+  const sizeDust = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    dust.width = innerWidth * dpr;
+    dust.height = innerHeight * dpr;
+    dc.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const N = innerWidth < 700 ? 34 : 64;
+    parts = Array.from({ length: N }, () => {
+      const z = Math.random() ** 1.6 * 2.2 + 0.25;
+      return { x: Math.random() * innerWidth, y: Math.random() * innerHeight, z, c: sprites[Math.random() * sprites.length | 0], ph: Math.random() * 6.28, v: 0.15 + Math.random() * 0.35 };
+    });
+  };
+  sizeDust();
+  addEventListener("resize", sizeDust);
+  const drawDust = (time) => {
+    dc.clearRect(0, 0, innerWidth, innerHeight);
+    const H = innerHeight + 120;
+    for (const p of parts) {
+      p.y -= p.v * p.z * 0.6;
+      const x = p.x + ptr.sx * p.z * 30 + Math.sin(time * 0.5 + p.ph) * 12 * p.z;
+      const y = ((p.y - scrollY * p.z * 0.45) % H + H) % H - 60 + ptr.sy * p.z * 18;
+      const r = 3 + p.z * p.z * 9;
+      dc.globalAlpha = p.z > 1.6 ? 0.22 : 0.25 + 0.45 * Math.min(p.z, 1) * (0.6 + 0.4 * Math.sin(time * 2 + p.ph));
+      dc.drawImage(p.c, x - r, y - r, r * 2, r * 2);
     }
-  }
-  ring.style.transform = `translateZ(${-R}px) rotateX(-7deg) rotateY(${rot}deg)`;
-  let best = 1e9, bi = 0;
-  [...ring.children].forEach((c, i) => {
-    const rel = norm(i * step + rot), a = Math.abs(rel);
-    if (a < best) { best = a; bi = i; }
-    const k = (1 + Math.cos(rel * Math.PI / 180)) / 2;
-    c.style.opacity = (.18 + .82 * k ** 1.4).toFixed(3);
-    c.style.pointerEvents = a > 75 ? "none" : "";
-  });
-  if (bi !== frontIdx) {
-    const pf = ring.children[frontIdx];
-    if (pf) { pf.classList.remove("front"); if (!fine) stopPreview(pf.querySelector(".card-in")); }
-    frontIdx = bi; const f = ring.children[bi];
-    if (f) { f.classList.add("front"); $("#ringLabel").textContent = `VOL.${list[bi].vol}  ·  ${bi + 1} / ${list.length}`; }
-  }
-  /* スマホ：止まった正面のカードを自動で早送りプレビュー */
-  if (!fine && !reduce && !dragging && Math.abs(target - rot) < .5 && isVisible(stage)) {
-    const f = ring.children[frontIdx]; if (f) startPreview(f.querySelector(".card-in"), f.dataset.id);
-  }
-}
-const touch = () => lastInteract = performance.now();
-stage.addEventListener("pointerdown", e => {
-  if (e.button !== 0) return;
-  dragging = true; moved = 0; lastX = e.clientX; lastT = performance.now(); vel = 0; touch(); stage.classList.add("dragging");
-});
-addEventListener("pointermove", e => {
-  if (!dragging) return;
-  const dx = e.clientX - lastX, now = performance.now();
-  moved += Math.abs(dx); rot += dx * .36; vel = dx * .36 / Math.max(1, (now - lastT) / 16);
-  lastX = e.clientX; lastT = now; touch();
-  if (moved > 6) $$("#ring .card-in").forEach(c => stopPreview(c));
-});
-const endDrag = () => { if (!dragging) return; dragging = false; stage.classList.remove("dragging"); target = Math.round((rot + vel * 12) / step) * step; vel = 0; touch(); };
-addEventListener("pointerup", endDrag); addEventListener("pointercancel", endDrag);
-stage.addEventListener("click", e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
-stage.addEventListener("dragstart", e => e.preventDefault());
-/* カードにカーソルを乗せている間だけ回転を止める（プレビューを見られるように） */
-ring.addEventListener("pointerover", e => { if (e.pointerType === "mouse" && e.target.closest(".card")) hoverStage = true; });
-ring.addEventListener("pointerout", e => { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest("#ring .card")) hoverStage = false; });
-stage.addEventListener("keydown", e => {
-  if (e.key === "ArrowLeft") { target += step; touch(); e.preventDefault(); }
-  if (e.key === "ArrowRight") { target -= step; touch(); e.preventDefault(); }
-  if (e.key === "Enter") { const f = ring.children[frontIdx]; if (f) f.click(); }
-});
-$("#prev").addEventListener("click", () => { target += step; touch(); });
-$("#next").addEventListener("click", () => { target -= step; touch(); });
-/* 横や奥のカードをクリック → 回して正面へ。正面のカードならYouTubeへ */
-ring.addEventListener("click", e => {
-  const c = e.target.closest(".card"); if (!c || moved > 6) return;
-  const i = +c.dataset.i; if (i === frontIdx) return;
-  e.preventDefault(); target = target - norm(i * step + target); touch();
-});
-
-/* ホバーで早送りプレビュー（PC） */
-if (fine && !reduce) {
-  works.addEventListener("pointerover", e => {
-    const c = e.target.closest(".card"); if (!c || c.contains(e.relatedTarget) || dragging) return;
-    if (mode === "ring" && Math.abs(norm(+c.dataset.i * step + rot)) > 50) return;
-    startPreview(c.querySelector(".card-in"), c.dataset.id);
-  });
-  works.addEventListener("pointerout", e => { const c = e.target.closest(".card"); if (c && !c.contains(e.relatedTarget)) stopPreview(c.querySelector(".card-in")); });
-}
-
-$$(".chip[data-sort]").forEach(b => b.addEventListener("click", () => {
-  $$(".chip[data-sort]").forEach(x => x.classList.remove("on")); b.classList.add("on");
-  list = [...VIDEOS];
-  if (b.dataset.sort === "old") list.sort((a, b) => a.vol - b.vol);
-  if (b.dataset.sort === "pop") list.sort((a, b) => b.views - a.views);
-  render();
-}));
-$("#viewToggle").addEventListener("click", e => {
-  mode = mode === "ring" ? "grid" : "ring";
-  works.classList.toggle("mode-grid", mode === "grid");
-  e.currentTarget.textContent = mode === "ring" ? "GRID VIEW" : "3D VIEW";
-  e.currentTarget.setAttribute("aria-pressed", mode === "grid");
-  render();
-});
-addEventListener("resize", () => { if (mode === "ring") layoutRing(); });
-
-/* 自動再生ボタン：ページ全体を上から下へ自動でスクロール */
-const autoBtn = $("#autoBtn");
-let autoScroll = false, scrollPos = 0;
-const setAuto = on => {
-  autoScroll = on; scrollPos = scrollY;
-  autoBtn.classList.toggle("on", on); autoBtn.setAttribute("aria-pressed", on);
-  autoBtn.querySelector("span").textContent = T(on ? "stop" : "play");
-  document.documentElement.style.scrollBehavior = on ? "auto" : "";
-};
-autoBtn.addEventListener("click", () => {
-  if (!autoScroll && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) scrollTo({top: 0, behavior: "auto"});
-  setAuto(!autoScroll);
-});
-["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, e => { if (autoScroll && !(ev === "keydown" && e.target === autoBtn)) setAuto(false); }, {passive: true}));
-const AUTO_SPEED = 180; /* px/秒 */
-let lastFrame = performance.now();
-const stepAutoScroll = now => {
-  const dt = Math.min(.05, (now - lastFrame) / 1000); lastFrame = now;
-  if (!autoScroll) return;
-  if (Math.abs(scrollY - scrollPos) > 4) scrollPos = scrollY; /* スクロールバー操作などに追従 */
-  scrollPos += AUTO_SPEED * dt;
-  window.scrollTo(0, scrollPos); /* 古いSafariでも動く書き方 */
-  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) setAuto(false);
-};
-
-/* 上部に戻るボタン */
-const toTop = $("#toTop");
-addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > innerHeight * .8), {passive: true});
-toTop.addEventListener("click", e => { e.preventDefault(); scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"}); });
-
-
-/* ===== 3Dで起き上がる表示 ===== */
-$$(".reveal").forEach(el => io.observe(el));
-
-/* ===== links ===== */
-const arrow = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-const hostOf = u => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-function renderLinks(){
-  $("#linksWrap").innerHTML = LINKS.map(g => `
-  <div class="lgroup reveal in"><h4>${g.group}</h4><div class="lgrid">
-    ${g.items.map(l => `<a class="lk tilt" href="${l.u}" target="_blank" rel="noopener"><span class="ic">${I[l.i]}</span><span class="tx"><b>${lang === "ja" && l.tj ? l.tj : l.t}</b><small>${hostOf(l.u)}</small></span>${arrow}<span class="glare"></span></a>`).join("")}
-  </div></div>`).join("");
-  $$("#linksWrap .tilt").forEach(el => tilt(el, 14));
-}
-renderLinks();
-$$("#linksWrap .lgroup").forEach(el => { el.classList.remove("in"); io.observe(el); });
-$("#socials").innerHTML = LINKS[0].items.map(l => `<a href="${l.u}" target="_blank" rel="noopener" aria-label="${l.t}">${I[l.i]}</a>`).join("");
-
-/* ===== スマホ：見出しを必ず1行に収める（はみ出す分だけ文字を縮める） ===== */
-const textW = el => {
-  const r = document.createRange(); r.selectNodeContents(el);
-  const scale = el.getBoundingClientRect().width / (el.offsetWidth || 1) || 1; /* 表示アニメーションの傾き・縮小を差し引く */
-  return r.getBoundingClientRect().width / scale;
-};
-const fitHeads = () => {
-  $$(".sec-title,.about h3,.cta h2").forEach(el => {
-    el.style.fontSize = "";
-    if (innerWidth > 860) return;
-    /* 文字そのものの幅を測り、横幅いっぱいに収まる最大サイズにする（影の分だけ少し余白） */
-    const avail = el.clientWidth - 3;
-    let fs = parseFloat(getComputedStyle(el).fontSize);
-    for (let i = 0; i < 4; i++) {
-      const w = textW(el); if (!w) break;
-      fs = Math.min(72, fs * avail / w); el.style.fontSize = fs.toFixed(1) + "px";
+    dc.globalAlpha = 1;
+  };
+  const hero = $("#top");
+  let heroH = hero.offsetHeight;
+  addEventListener("resize", () => heroH = hero.offsetHeight);
+  let tiltX = 0, tiltY = 0;
+  addEventListener("deviceorientation", (e) => {
+    if (e.gamma == null) return;
+    tiltX = Math.max(-1, Math.min(1, e.gamma / 25));
+    tiltY = Math.max(-1, Math.min(1, (e.beta - 45) / 25));
+  }, { passive: true });
+  const updHero = (time) => {
+    const swx = Math.sin(time * 0.42) * 0.6 + Math.sin(time * 0.17 + 1.3) * 0.3;
+    const swy = Math.cos(time * 0.33) * 0.5 + Math.sin(time * 0.21 + 0.7) * 0.25;
+    const tx = swx * AMP + (ptr.active ? ptr.x * 0.7 : tiltX * 0.7);
+    const ty = swy * AMP + (ptr.active ? ptr.y * 0.7 : tiltY * 0.7);
+    if (!reduce) {
+      hero.style.setProperty("--ax", ((Math.sin(time * 0.38) * 26 + Math.sin(time * 0.13) * 10) * AMP).toFixed(2));
+      hero.style.setProperty("--ay", ((Math.cos(time * 0.31) * 14 + Math.sin(time * 0.19 + 2) * 6) * AMP).toFixed(2));
+      hero.style.setProperty("--ar", (Math.sin(time * 0.23) * 0.8 * AMP).toFixed(3));
     }
-    while (textW(el) > avail && fs > 14) { fs -= .5; el.style.fontSize = fs + "px"; }
+    ptr.sx += (tx - ptr.sx) * 0.06;
+    ptr.sy += (ty - ptr.sy) * 0.06;
+    const p = Math.min(1, Math.max(0, scrollY / heroH));
+    if (p < 1) {
+      hero.style.setProperty("--mx", ptr.sx.toFixed(4));
+      hero.style.setProperty("--my", ptr.sy.toFixed(4));
+      hero.style.setProperty("--p", p.toFixed(4));
+    }
+  };
+  $$(".tilt").forEach((el) => tilt2(el, 10));
+  const portrait = $("#portrait"), about = $("#about");
+  if (fine && !reduce) about.addEventListener("pointermove", (e) => {
+    const r = portrait.getBoundingClientRect();
+    portrait.style.setProperty("--px", Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / r.width)));
+    portrait.style.setProperty("--py", Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / r.height)));
   });
-};
-fitHeads(); addEventListener("resize", fitHeads);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeads);
-
-/* ===== nav ===== */
-const nav = $("#nav");
-addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 40), {passive: true});
-$("#yr").textContent = new Date().getFullYear();
-
-/* ===== メインループ ===== */
-render();
-applyLang();
-const t0 = performance.now();
-const loop = now => {
-  const t = (now - t0) / 1000;
-  /* どれか1つが古い端末で失敗しても、ほかの演出は止めない */
-  try { updHero(t); } catch (_) {}
-  try { updRing(); } catch (_) {}
-  try { stepAutoScroll(now); } catch (_) {}
-  if (!document.hidden) { try { drawSmoke(t); } catch (_) {} try { drawDust(t); } catch (_) {} }
-  if (!reduce) requestAnimationFrame(loop);
-};
-requestAnimationFrame(loop);
-if (reduce) { updRing(); drawSmoke(3); drawDust(0); }
+  about.addEventListener("pointerleave", () => {
+    portrait.style.setProperty("--px", 0);
+    portrait.style.setProperty("--py", 0);
+  });
+  const JA = {
+    lead: 'サイケデリックに浸り、異次元に旅立とう。<br>没入型ビジュアルシリーズ「Psychedelic Trip」を毎日のように更新中。<br class="pc">ひとりフリーランスとして、映像・Web・事業をつくっています。',
+    viewWorks: "作品を見る",
+    watchAll: "YouTubeですべて見る",
+    name: '馬場和義 - <span class="en">Kazuyoshi Baba</span>',
+    about1: "Webマーケターとして活動する、ひとりフリーランス。",
+    about2: "会社員から独立して約15年。映像・Web・事業づくりを横断しながら、「ひとりでもここまでできる」を実験しています。",
+    p1: "没入型サイケデリック映像を発信",
+    p2: "各地のラーメンを食べ歩くショート動画",
+    p3: "会社員からの独立・フリーランスの始め方を学ぶスクール",
+    linksSub: "SNS、作品、そして手がけている事業・プロジェクト。",
+    ctaSub: "新しいエピソードを見逃さないように、チャンネル登録をお願いします。",
+    subscribe: "チャンネル登録",
+    somme: "SOMME トップへ",
+    privacy: "プライバシーポリシー",
+    play: "再生",
+    stop: "停止",
+    aYt: "YouTubeチャンネル",
+    aTop: "ページの上部へ戻る",
+    aRing: "作品リング。左右キーで回転",
+    aPrev: "前へ",
+    aNext: "次へ"
+  };
+  const EN = { play: "Play", stop: "Stop" };
+  $$("[data-i18n]").forEach((el) => EN[el.dataset.i18n] = el.innerHTML);
+  $$("[data-i18n-aria]").forEach((el) => EN[el.dataset.i18nAria] = el.getAttribute("aria-label"));
+  let lang = "en";
+  try {
+    const saved = localStorage.getItem("kb-lang");
+    if (saved === "ja" || saved === "en") lang = saved;
+  } catch (_) {
+  }
+  const T = (k) => {
+    var _a;
+    return (_a = (lang === "ja" ? JA : EN)[k]) != null ? _a : EN[k];
+  };
+  const applyLang = () => {
+    document.documentElement.lang = lang;
+    $$("[data-i18n]").forEach((el) => el.innerHTML = T(el.dataset.i18n));
+    $$("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", T(el.dataset.i18nAria)));
+    $("#autoLabel").textContent = T(typeof autoScroll !== "undefined" && autoScroll ? "stop" : "play");
+    $("#langBtn").setAttribute("aria-label", lang === "ja" ? "Switch to English" : "日本語に切り替え");
+    if (typeof renderLinks2 === "function") renderLinks2();
+    if (typeof fitHeads === "function") requestAnimationFrame(fitHeads);
+  };
+  $("#langBtn").addEventListener("click", () => {
+    lang = lang === "en" ? "ja" : "en";
+    try {
+      localStorage.setItem("kb-lang", lang);
+    } catch (_) {
+    }
+    applyLang();
+  });
+  const words = ["Psychedelia", "Immersive", "Another Dimension", "Trippy Visuals", "Freelance", "Kazuyoshi Baba"];
+  $("#marq").innerHTML = [...words, ...words].map((w) => "<span>".concat(w, "</span>")).join("");
+  const latest = VIDEOS[0];
+  const FF_RATE = 2, FF_HOP = 3, FF_EVERY = 1100;
+  let ytReady = null;
+  const loadYT = () => ytReady || (ytReady = new Promise((res) => {
+    if (window.YT && YT.Player) return res();
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      prev && prev();
+      res();
+    };
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(s);
+  }));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) {
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+    }
+  }), { threshold: 0.12 });
+  const works = $("#works"), stage = $("#stage"), ring = $("#ring"), grid = $("#grid");
+  let list = [...VIDEOS], mode = "ring", rot = 0, vel = 0, target = 0, R = 600, step = 360 / VIDEOS.length;
+  let dragging = false, moved = 0, lastX = 0, lastT = 0, hoverStage = false, lastInteract = performance.now(), frontIdx = -1;
+  const cardHTML = (v, i) => '\n  <a class="card'.concat(v.wide ? " wide" : "", '" href="').concat(ytUrl(v), '" target="_blank" rel="noopener" data-id="').concat(v.id, '" data-i="').concat(i, '" draggable="false">\n    <div class="card-in tilt">\n      ').concat(v.id === latest.id ? '<span class="new">NEW</span>' : "", '\n      <img loading="lazy" draggable="false" data-id="').concat(v.id, '" src="').concat(thumb(v.id), '" alt="Psychedelic Trip Vol.').concat(v.vol, '">\n      <span class="vol marker">').concat(String(v.vol).padStart(2, "0"), '</span>\n      <div class="mini-play">').concat(playIcon, '</div>\n      <div class="meta"><h4 class="en">Psychedelic Trip Vol.').concat(v.vol, "</h4><small>").concat(v.date.replaceAll("-", "."), '</small></div>\n      <span class="glare"></span>\n    </div>\n  </a>');
+  const norm = (a) => (a % 360 + 540) % 360 - 180;
+  const isVisible = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight;
+  };
+  const touch = () => lastInteract = performance.now();
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    dragging = true;
+    moved = 0;
+    lastX = e.clientX;
+    lastT = performance.now();
+    vel = 0;
+    touch();
+    stage.classList.add("dragging");
+  });
+  addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, now = performance.now();
+    moved += Math.abs(dx);
+    rot += dx * 0.36;
+    vel = dx * 0.36 / Math.max(1, (now - lastT) / 16);
+    lastX = e.clientX;
+    lastT = now;
+    touch();
+    if (moved > 6) $$("#ring .card-in").forEach((c) => stopPreview2(c));
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    stage.classList.remove("dragging");
+    target = Math.round((rot + vel * 12) / step) * step;
+    vel = 0;
+    touch();
+  };
+  addEventListener("pointerup", endDrag);
+  addEventListener("pointercancel", endDrag);
+  stage.addEventListener("click", (e) => {
+    if (moved > 6) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+  stage.addEventListener("dragstart", (e) => e.preventDefault());
+  ring.addEventListener("pointerover", (e) => {
+    if (e.pointerType === "mouse" && e.target.closest(".card")) hoverStage = true;
+  });
+  ring.addEventListener("pointerout", (e) => {
+    if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest("#ring .card")) hoverStage = false;
+  });
+  stage.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") {
+      target += step;
+      touch();
+      e.preventDefault();
+    }
+    if (e.key === "ArrowRight") {
+      target -= step;
+      touch();
+      e.preventDefault();
+    }
+    if (e.key === "Enter") {
+      const f = ring.children[frontIdx];
+      if (f) f.click();
+    }
+  });
+  $("#prev").addEventListener("click", () => {
+    target += step;
+    touch();
+  });
+  $("#next").addEventListener("click", () => {
+    target -= step;
+    touch();
+  });
+  ring.addEventListener("click", (e) => {
+    const c = e.target.closest(".card");
+    if (!c || moved > 6) return;
+    const i = +c.dataset.i;
+    if (i === frontIdx) return;
+    e.preventDefault();
+    target = target - norm(i * step + target);
+    touch();
+  });
+  if (fine && !reduce) {
+    works.addEventListener("pointerover", (e) => {
+      const c = e.target.closest(".card");
+      if (!c || c.contains(e.relatedTarget) || dragging) return;
+      if (mode === "ring" && Math.abs(norm(+c.dataset.i * step + rot)) > 50) return;
+      startPreview2(c.querySelector(".card-in"), c.dataset.id);
+    });
+    works.addEventListener("pointerout", (e) => {
+      const c = e.target.closest(".card");
+      if (c && !c.contains(e.relatedTarget)) stopPreview2(c.querySelector(".card-in"));
+    });
+  }
+  $$(".chip[data-sort]").forEach((b) => b.addEventListener("click", () => {
+    $$(".chip[data-sort]").forEach((x) => x.classList.remove("on"));
+    b.classList.add("on");
+    list = [...VIDEOS];
+    if (b.dataset.sort === "old") list.sort((a, b2) => a.vol - b2.vol);
+    if (b.dataset.sort === "pop") list.sort((a, b2) => b2.views - a.views);
+    render2();
+  }));
+  $("#viewToggle").addEventListener("click", (e) => {
+    mode = mode === "ring" ? "grid" : "ring";
+    works.classList.toggle("mode-grid", mode === "grid");
+    e.currentTarget.textContent = mode === "ring" ? "GRID VIEW" : "3D VIEW";
+    e.currentTarget.setAttribute("aria-pressed", mode === "grid");
+    render2();
+  });
+  addEventListener("resize", () => {
+    if (mode === "ring") layoutRing2();
+  });
+  const autoBtn = $("#autoBtn");
+  let autoScroll = false, scrollPos = 0;
+  const setAuto = (on) => {
+    autoScroll = on;
+    scrollPos = scrollY;
+    autoBtn.classList.toggle("on", on);
+    autoBtn.setAttribute("aria-pressed", on);
+    autoBtn.querySelector("span").textContent = T(on ? "stop" : "play");
+    document.documentElement.style.scrollBehavior = on ? "auto" : "";
+  };
+  autoBtn.addEventListener("click", () => {
+    if (!autoScroll && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) scrollTo({ top: 0, behavior: "auto" });
+    setAuto(!autoScroll);
+  });
+  ["wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, (e) => {
+    if (autoScroll && !(ev === "keydown" && e.target === autoBtn)) setAuto(false);
+  }, { passive: true }));
+  const AUTO_SPEED = 180;
+  let lastFrame = performance.now();
+  const stepAutoScroll = (now) => {
+    const dt = Math.min(0.05, (now - lastFrame) / 1e3);
+    lastFrame = now;
+    if (!autoScroll) return;
+    if (Math.abs(scrollY - scrollPos) > 4) scrollPos = scrollY;
+    scrollPos += AUTO_SPEED * dt;
+    window.scrollTo(0, scrollPos);
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) setAuto(false);
+  };
+  const toTop = $("#toTop");
+  addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > innerHeight * 0.8), { passive: true });
+  toTop.addEventListener("click", (e) => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+  $$(".reveal").forEach((el) => io.observe(el));
+  const arrow = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  const hostOf = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+  renderLinks2();
+  $$("#linksWrap .lgroup").forEach((el) => {
+    el.classList.remove("in");
+    io.observe(el);
+  });
+  $("#socials").innerHTML = LINKS[0].items.map((l) => '<a href="'.concat(l.u, '" target="_blank" rel="noopener" aria-label="').concat(l.t, '">').concat(I[l.i], "</a>")).join("");
+  const textW = (el) => {
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    const scale = el.getBoundingClientRect().width / (el.offsetWidth || 1) || 1;
+    return r.getBoundingClientRect().width / scale;
+  };
+  const fitHeads = () => {
+    $$(".sec-title,.about h3,.cta h2").forEach((el) => {
+      el.style.fontSize = "";
+      if (innerWidth > 860) return;
+      const avail = el.clientWidth - 3;
+      let fs = parseFloat(getComputedStyle(el).fontSize);
+      for (let i = 0; i < 4; i++) {
+        const w = textW(el);
+        if (!w) break;
+        fs = Math.min(72, fs * avail / w);
+        el.style.fontSize = fs.toFixed(1) + "px";
+      }
+      while (textW(el) > avail && fs > 14) {
+        fs -= 0.5;
+        el.style.fontSize = fs + "px";
+      }
+    });
+  };
+  fitHeads();
+  addEventListener("resize", fitHeads);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeads);
+  const nav = $("#nav");
+  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 40), { passive: true });
+  $("#yr").textContent = (/* @__PURE__ */ new Date()).getFullYear();
+  render2();
+  applyLang();
+  const t0 = performance.now();
+  const loop = (now) => {
+    const t = (now - t0) / 1e3;
+    try {
+      updHero(t);
+    } catch (_) {
+    }
+    try {
+      updRing2();
+    } catch (_) {
+    }
+    try {
+      stepAutoScroll(now);
+    } catch (_) {
+    }
+    if (!document.hidden) {
+      try {
+        drawSmoke(t);
+      } catch (_) {
+      }
+      try {
+        drawDust(t);
+      } catch (_) {
+      }
+    }
+    if (!reduce) requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+  if (reduce) {
+    updRing2();
+    drawSmoke(3);
+    drawDust(0);
+  }
 }
 </script>
 </body>
