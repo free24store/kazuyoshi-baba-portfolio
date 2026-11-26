@@ -261,7 +261,8 @@ footer a:hover{color:var(--ink)}
   .nav ul{display:none}
   .about{grid-template-columns:1fr}
   br.pc{display:none}
-  .sec-title{font-size:10vw;white-space:nowrap}
+  .sec-title{font-size:10vw;white-space:nowrap;letter-spacing:0}
+  .cta h2{letter-spacing:0}
   .sec-head>div{flex:1 1 100%;min-width:0}
   .sec-head>div:last-child{justify-items:start!important}
   .about h3{font-size:7.5vw;white-space:nowrap}
@@ -871,12 +872,23 @@ $$("#linksWrap .tilt").forEach(el => tilt(el, 14));
 $("#socials").innerHTML = LINKS[0].items.map(l => `<a href="${l.u}" target="_blank" rel="noopener" aria-label="${l.t}">${I[l.i]}</a>`).join("");
 
 /* ===== スマホ：見出しを必ず1行に収める（はみ出す分だけ文字を縮める） ===== */
+const textW = el => {
+  const r = document.createRange(); r.selectNodeContents(el);
+  const scale = el.getBoundingClientRect().width / (el.offsetWidth || 1) || 1; /* 表示アニメーションの傾き・縮小を差し引く */
+  return r.getBoundingClientRect().width / scale;
+};
 const fitHeads = () => {
   $$(".sec-title,.about h3,.cta h2").forEach(el => {
     el.style.fontSize = "";
     if (innerWidth > 860) return;
+    /* 文字そのものの幅を測り、横幅いっぱいに収まる最大サイズにする（影の分だけ少し余白） */
+    const avail = el.clientWidth - 10;
     let fs = parseFloat(getComputedStyle(el).fontSize);
-    while (el.scrollWidth > el.clientWidth - 8 && fs > 14) { fs -= .5; el.style.fontSize = fs + "px"; } /* 影の分も余裕を持たせる */
+    for (let i = 0; i < 4; i++) {
+      const w = textW(el); if (!w) break;
+      fs = Math.min(72, fs * avail / w); el.style.fontSize = fs.toFixed(1) + "px";
+    }
+    while (textW(el) > avail && fs > 14) { fs -= .5; el.style.fontSize = fs + "px"; }
   });
 };
 fitHeads(); addEventListener("resize", fitHeads);
