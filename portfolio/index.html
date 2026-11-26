@@ -215,12 +215,15 @@ section{position:relative;padding:clamp(44px,6vw,88px) clamp(18px,5vw,72px)}
 .about h3{font-size:clamp(1.8rem,3.8vw,3rem);line-height:1.2;margin-bottom:22px;text-shadow:var(--extrude)}
 .about p{color:#f1eefa;margin-bottom:16px}
 .pillars{display:grid;gap:12px;margin-top:20px}
-.pillar{position:relative;display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:center;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:rgba(36,28,60,.62);backdrop-filter:blur(8px);box-shadow:0 18px 40px -20px rgba(0,0,0,.9)}
+.pillar{position:relative;display:grid;grid-template-columns:56px 1fr 20px;color:inherit;cursor:pointer;gap:18px;align-items:center;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:rgba(36,28,60,.62);backdrop-filter:blur(8px);box-shadow:0 18px 40px -20px rgba(0,0,0,.9)}
 .pillar i{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-style:normal;font-size:1.6rem;transform:translateZ(40px);box-shadow:0 10px 20px rgba(0,0,0,.5)}
 .pillar:nth-child(1) i{background:linear-gradient(135deg,var(--pink),var(--violet))}
 .pillar:nth-child(2) i{background:linear-gradient(135deg,var(--amber),#ff4d4d)}
 .pillar:nth-child(3) i{background:linear-gradient(135deg,var(--cyan),var(--lime))}
 .pillar b{display:block;font-size:1rem}
+.pillar:hover{border-color:rgba(255,255,255,.5);box-shadow:0 10px 0 rgba(255,43,214,.45),0 30px 50px -18px rgba(255,43,214,.5)}
+.pillar .parr{width:20px;height:20px;opacity:.6;transform:translateZ(30px)}
+.pillar:hover .parr{opacity:1}
 .pillar small{color:var(--mute);font-size:.82rem}
 
 /* ---------- links ---------- */
@@ -279,7 +282,7 @@ footer a:hover{color:var(--ink)}
   .lk .ic svg{width:18px;height:18px}
   .lk b{font-size:.84rem}
   .lk small,.lk .arr{display:none}
-  .pillar{padding:12px 14px;gap:12px;grid-template-columns:44px 1fr}
+  .pillar{padding:12px 14px;gap:12px;grid-template-columns:44px 1fr 18px}
   .pillar i{width:44px;height:44px;font-size:1.3rem}
   section{padding:40px 12px}
   .autoscroll{padding:11px 16px;font-size:.8rem}
@@ -402,9 +405,9 @@ footer a:hover{color:var(--ink)}
       <p>Webマーケターとして活動する、ひとりフリーランス。</p>
       <p>会社員から独立して約15年。映像・Web・事業づくりを横断しながら、「ひとりでもここまでできる」を実験しています。</p>
       <div class="pillars">
-        <div class="pillar tilt"><i>🦋</i><div><b class="en">YouTube — Psychedelia</b><small>没入型サイケデリック映像を発信</small></div><span class="glare"></span></div>
-        <div class="pillar tilt"><i>🍜</i><div><b class="en">TikTok — Ramen Hunting</b><small>各地のラーメンを食べ歩くショート動画</small></div><span class="glare"></span></div>
-        <div class="pillar tilt"><i>⚗️</i><div><b class="en">F24s — Freelance 24 School</b><small>会社員からの独立・フリーランスの始め方を学ぶスクール</small></div><span class="glare"></span></div>
+        <a class="pillar tilt" href="https://www.youtube.com/@kazuyoshi_baba" target="_blank" rel="noopener"><i>🦋</i><div><b class="en">YouTube — Psychedelia</b><small>没入型サイケデリック映像を発信</small></div><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="glare"></span></a>
+        <a class="pillar tilt" href="https://www.tiktok.com/@hitori_ramen/" target="_blank" rel="noopener"><i>🍜</i><div><b class="en">TikTok — Ramen Hunting</b><small>各地のラーメンを食べ歩くショート動画</small></div><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="glare"></span></a>
+        <a class="pillar tilt" href="https://somme.shop/F24s/" target="_blank" rel="noopener"><i>⚗️</i><div><b class="en">F24s — Freelance 24 School</b><small>会社員からの独立・フリーランスの始め方を学ぶスクール</small></div><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="glare"></span></a>
       </div>
     </div>
   </div>
