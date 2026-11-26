@@ -15,7 +15,41 @@
 <meta name="theme-color" content="#07060b">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/hero-0.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-0.jpg" fetchpriority="high" media="(min-width:861px)">
+<link rel="preload" as="image" href="assets/hero-m-0.jpg" fetchpriority="high" media="(max-width:860px)">
+<script>
+/* 確認用：URLに ?debug=1 を付けると端末の状態を表示（古いSafariでも動く書き方） */
+(function(){
+  if (location.search.indexOf('debug=1') < 0) return;
+  var errs = [];
+  window.addEventListener('error', function(e){ errs.push((e.message||'error') + ' @' + (e.lineno||'?')); });
+  window.addEventListener('load', function(){
+    var box = document.createElement('pre');
+    box.style.cssText = 'position:fixed;left:8px;right:8px;top:70px;z-index:99999;background:rgba(0,0,0,.88);color:#0f0;font:11px/1.45 monospace;padding:10px;border-radius:10px;white-space:pre-wrap;max-height:60vh;overflow:auto';
+    document.body.appendChild(box);
+    var gl = null; try { gl = document.createElement('canvas').getContext('webgl'); } catch(e){}
+    var frames = 0, t0 = performance.now();
+    (function f(){ frames++; requestAnimationFrame(f); })();
+    setInterval(function(){
+      var fps = Math.round(frames * 1000 / (performance.now() - t0)); frames = 0; t0 = performance.now();
+      var mm = function(q){ return window.matchMedia(q).matches; };
+      var ax = document.getElementById('top') ? document.getElementById('top').style.getPropertyValue('--ax') : '-';
+      box.textContent =
+        'UA: ' + navigator.userAgent + '\n' +
+        '画面: ' + innerWidth + 'x' + innerHeight + ' DPR ' + devicePixelRatio + '\n' +
+        'FPS: ' + fps + '\n' +
+        'WebGL: ' + (gl ? 'OK' : 'NG') + ' / 煙canvas: ' + (document.getElementById('smoke') ? 'あり' : 'なし(代替表示)') + '\n' +
+        '揺れ(--ax): ' + ax + '\n' +
+        '視差効果を減らす: ' + (mm('(prefers-reduced-motion: reduce)') ? 'ON' : 'OFF') + '\n' +
+        'aspect-ratio対応: ' + (window.CSS && CSS.supports && CSS.supports('aspect-ratio','1/1') ? 'OK' : 'NG') + '\n' +
+        'svh対応: ' + (window.CSS && CSS.supports && CSS.supports('height','100svh') ? 'OK' : 'NG') + '\n' +
+        'リングのカード数: ' + document.querySelectorAll('#ring .card').length + '\n' +
+        'エラー: ' + (errs.length ? errs.join(' | ') : 'なし');
+    }, 1000);
+  });
+})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Space+Grotesk:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
@@ -89,6 +123,7 @@ html[lang=en] .lang [data-l=en],html[lang=ja] .lang [data-l=ja]{background:#fff;
 .lyr{position:absolute;inset:-3%;pointer-events:none;will-change:transform;
   transform:translate3d(calc(var(--mx)*(var(--d) - 3)*-3.2px),calc(var(--my)*(var(--d) - 3)*-2px + var(--p)*(var(--d)*-6px)),0)
             scale(calc(1.02 + var(--p)*(.05 + var(--d)*.015)))}
+.lyr picture{display:contents}
 .lyr img{width:100%;height:100%;object-fit:cover;object-position:center}
 .lyr img{filter:brightness(1.08) saturate(1.12)}
 .lyr.glow img{filter:brightness(1.12) saturate(1.15) drop-shadow(0 0 18px rgba(255,43,214,.5))}
@@ -269,6 +304,12 @@ footer a:hover{color:var(--ink)}
 @media (max-width:860px){
   .nav ul{display:none}
   .about{grid-template-columns:1fr}
+  /* スマホは描画を軽く：ぼかし合成をやめて背景を少し濃く、光の粒は通常合成に */
+  .nav.scrolled,.kicker,.btn-ghost,.chip,.pillar,.lk,.marquee,.card .mini-play,.pv .ff,.badge{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .nav.scrolled{background:rgba(13,10,24,.92)}
+  .pillar,.lk{background:rgba(36,28,60,.88)}
+  #dust{mix-blend-mode:normal;opacity:.8}
+  .hero-back{background-image:url(assets/hero-m-0.jpg)}
   .brand{gap:8px}.brand img{width:32px;height:32px}
   .brand span{font-size:.68rem;white-space:nowrap;letter-spacing:.04em}
   .nav{padding:10px 12px}
@@ -310,6 +351,13 @@ footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   .reveal{transform:none}
 }
+@supports not (aspect-ratio:1/1){
+  .stack{height:34.6vw}
+  .ring{height:calc(var(--cw) * 16 / 9)}
+  .grid .card{height:0;padding-top:177.78%}
+  .portrait{height:440px}
+}
+@media (max-width:860px){ @supports not (aspect-ratio:1/1){ .stack{height:76.7vw} .portrait{height:250px} } }
 </style>
 </head>
 <body>
@@ -337,16 +385,16 @@ footer a:hover{color:var(--ink)}
 <header class="hero" id="top">
   <div class="hero-back" aria-hidden="true"></div>
   <div class="stack" id="stack">
-    <div class="lyr" style="--d:0"><img src="assets/hero-0.jpg" alt="Hooded figure with neon butterfly wings" fetchpriority="high"></div>
-    <div class="lyr" style="--d:1"><img src="assets/hero-1.webp" alt=""></div>
-    <div class="lyr" style="--d:2"><img src="assets/hero-2.webp" alt=""></div>
-    <div class="lyr" style="--d:3"><img src="assets/hero-3.webp" alt=""></div>
-    <div class="lyr" style="--d:4"><img src="assets/hero-4.webp" alt=""></div>
-    <div class="lyr" style="--d:5"><img src="assets/hero-5.webp" alt=""></div>
-    <div class="lyr glow" style="--d:6"><img src="assets/hero-6.webp" alt=""></div>
-    <div class="lyr" style="--d:7"><img src="assets/hero-7.webp" alt=""></div>
-    <div class="lyr glow" style="--d:8"><img src="assets/hero-8.webp" alt=""></div>
-    <div class="lyr glow" style="--d:9"><img src="assets/hero-9.webp" alt=""></div>
+    <div class="lyr" style="--d:0"><picture><source media="(max-width:860px)" srcset="assets/hero-m-0.jpg"><img src="assets/hero-0.jpg" alt="Hooded figure with neon butterfly wings" fetchpriority="high"></picture></div>
+    <div class="lyr" style="--d:1"><picture><source media="(max-width:860px)" srcset="assets/hero-m-1.webp"><img src="assets/hero-1.webp" alt=""></picture></div>
+    <div class="lyr" style="--d:2"><picture><source media="(max-width:860px)" srcset="assets/hero-m-2.webp"><img src="assets/hero-2.webp" alt=""></picture></div>
+    <div class="lyr" style="--d:3"><picture><source media="(max-width:860px)" srcset="assets/hero-m-3.webp"><img src="assets/hero-3.webp" alt=""></picture></div>
+    <div class="lyr" style="--d:4"><picture><source media="(max-width:860px)" srcset="assets/hero-m-4.webp"><img src="assets/hero-4.webp" alt=""></picture></div>
+    <div class="lyr" style="--d:5"><picture><source media="(max-width:860px)" srcset="assets/hero-m-5.webp"><img src="assets/hero-5.webp" alt=""></picture></div>
+    <div class="lyr glow" style="--d:6"><picture><source media="(max-width:860px)" srcset="assets/hero-m-6.webp"><img src="assets/hero-6.webp" alt=""></picture></div>
+    <div class="lyr" style="--d:7"><picture><source media="(max-width:860px)" srcset="assets/hero-m-7.webp"><img src="assets/hero-7.webp" alt=""></picture></div>
+    <div class="lyr glow" style="--d:8"><picture><source media="(max-width:860px)" srcset="assets/hero-m-8.webp"><img src="assets/hero-8.webp" alt=""></picture></div>
+    <div class="lyr glow" style="--d:9"><picture><source media="(max-width:860px)" srcset="assets/hero-m-9.webp"><img src="assets/hero-9.webp" alt=""></picture></div>
   </div>
   <div class="hero-shade"></div>
   <div class="hero-inner">
@@ -537,9 +585,9 @@ addEventListener("pointermove", e => {
 
 /* ===== 背景：動くサイケデリックな煙（WebGL シェーダー） ===== */
 const smoke = $("#smoke");
-let gl = null; try { gl = smoke.getContext("webgl", {antialias: false}); } catch (_) {}
+let gl = null; try { gl = smoke.getContext("webgl", {antialias: false, powerPreference: "low-power"}); } catch (_) {}
 let drawSmoke = () => {};
-if (gl) {
+const initSmoke = () => {
   const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   const fs = `precision mediump float;
 uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;
@@ -571,14 +619,24 @@ void main(){
     const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = k => gl.getUniformLocation(pr, k); const ur = U("r"), ut = U("t"), um = U("m"), us = U("s");
     const SCALE = Math.min(devicePixelRatio || 1, 2) * (innerWidth < 700 ? .32 : .5); /* 低解像度で描いて引き伸ばす（軽量化） */
-    const size = () => { smoke.width = Math.max(2, innerWidth * SCALE | 0); smoke.height = Math.max(2, innerHeight * SCALE | 0); gl.viewport(0, 0, smoke.width, smoke.height); };
-    size(); addEventListener("resize", size);
+    /* iPhoneはスクロールでアドレスバーが伸縮するたびにresizeが来るので、大きく変わった時だけ作り直す */
+    const size = () => { const w = Math.max(2, innerWidth * SCALE | 0), hgt = Math.max(2, innerHeight * SCALE | 0);
+      if (Math.abs(w - smoke.width) > 4 || Math.abs(hgt - smoke.height) > 40) { smoke.width = w; smoke.height = hgt; gl.viewport(0, 0, w, hgt); } };
+    smoke.width = smoke.height = 0; size(); addEventListener("resize", size);
     drawSmoke = time => {
       gl.uniform2f(ur, smoke.width, smoke.height); gl.uniform1f(ut, time);
       gl.uniform2f(um, ptr.sx, -ptr.sy); gl.uniform1f(us, scrollY / innerHeight);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
-  } else smoke.remove();
+    return true;
+  }
+  return false;
+};
+let smokeOK = false; try { smokeOK = !!gl && initSmoke(); } catch (_) {}
+if (smokeOK) {
+  /* メモリ不足などで描画が止まっても、自動で描き直す */
+  smoke.addEventListener("webglcontextlost", e => { e.preventDefault(); drawSmoke = () => {}; });
+  smoke.addEventListener("webglcontextrestored", () => { try { initSmoke(); } catch (_) {} });
 } else smoke.remove();
 if (!smoke.isConnected) document.body.insertAdjacentHTML("afterbegin", '<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>');
 
