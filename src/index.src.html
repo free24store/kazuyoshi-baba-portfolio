@@ -358,6 +358,13 @@ footer a:hover{color:var(--ink)}
   .portrait{height:440px}
 }
 @media (max-width:860px){ @supports not (aspect-ratio:1/1){ .stack{height:76.7vw} .portrait{height:250px} } }
+/* スマホ・タブレット（タッチ端末）：トップ画像の3D回転をやめ、上下左右のゆらぎと層ごとのずれだけで奥行きを出す。
+   iPhoneのSafariで層がチラついたり回って見えたりするのを防ぐ */
+@media (hover:none),(pointer:coarse){
+  .stack{transform:translate3d(calc(var(--ax,0)*1px),calc(var(--ay,0)*1px),0)}
+  .lyr{will-change:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .hero{perspective:none}
+}
 </style>
 </head>
 <body>
