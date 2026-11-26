@@ -18,6 +18,10 @@
 <link rel="preload" as="image" href="assets/hero-0.jpg" fetchpriority="high" media="(min-width:861px)">
 <link rel="preload" as="image" href="assets/hero-m-0.jpg" fetchpriority="high" media="(max-width:860px)">
 <script>
+/* iOS 16以前のSafariは3Dの重なりで画像が欠けるので、平行移動だけの表示に切り替える */
+(function(){ var m = navigator.userAgent.match(/(iPhone|iPad|iPod).*? OS (\d+)_/); if (m && parseInt(m[2], 10) < 17) document.documentElement.className += ' flat3d'; })();
+</script>
+<script>
 /* 確認用：URLに ?debug=1 を付けると端末の状態を表示（古いSafariでも動く書き方） */
 (function(){
   if (location.search.indexOf('debug=1') < 0) return;
@@ -112,12 +116,12 @@ html[lang=en] .lang [data-l=en],html[lang=ja] .lang [data-l=ja]{background:#fff;
 .totop span{font-size:.56rem;font-weight:700;line-height:1}
 
 /* ---------- hero：10層パララックス ---------- */
-.hero{--mx:0;--my:0;--p:0;position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;perspective:1100px;background:#0d0a18}
+.hero{--mx:0;--my:0;--p:0;position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;background:#0d0a18}
 /* 画像全体が見える「引き」のサイズ。上下のすき間はぼかした同じ画像で埋める */
 .hero-back{position:absolute;inset:-12%;background:url(assets/hero-0.jpg) center/cover no-repeat;filter:blur(30px) brightness(.8) saturate(1.7);
   transform:translate3d(calc(var(--mx)*14px + var(--ax,0)*-.6px),calc(var(--my)*10px + var(--ay,0)*-.6px),0) scale(calc(1.05 + var(--p)*.1))}
 .stack{position:absolute;left:50%;top:60px;width:min(104vw,calc((100svh - 370px)*3));aspect-ratio:3/1;translate:-50% 0;
-  transform:translate3d(calc(var(--ax,0)*1px),calc(var(--ay,0)*1px),0) rotateY(calc(var(--mx)*4deg)) rotateX(calc(var(--my)*-3deg)) rotateZ(calc(var(--ar,0)*1deg));
+  transform:perspective(1100px) translate3d(calc(var(--ax,0)*1px),calc(var(--ay,0)*1px),0) rotateY(calc(var(--mx)*4deg)) rotateX(calc(var(--my)*-3deg)) rotateZ(calc(var(--ar,0)*1deg));
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 84%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 84%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
 .lyr{position:absolute;inset:-3%;pointer-events:none;will-change:transform;
@@ -358,13 +362,9 @@ footer a:hover{color:var(--ink)}
   .portrait{height:440px}
 }
 @media (max-width:860px){ @supports not (aspect-ratio:1/1){ .stack{height:76.7vw} .portrait{height:250px} } }
-/* スマホ・タブレット（タッチ端末）：トップ画像の3D回転をやめ、上下左右のゆらぎと層ごとのずれだけで奥行きを出す。
-   iPhoneのSafariで層がチラついたり回って見えたりするのを防ぐ */
-@media (hover:none),(pointer:coarse){
-  .stack{transform:translate3d(calc(var(--ax,0)*1px),calc(var(--ay,0)*1px),0)}
-  .lyr{will-change:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-  .hero{perspective:none}
-}
+/* 古いiOS（16以前）のSafariだけ：3D回転をやめて平行移動のみ（画像が斜めに欠けるのを防ぐ） */
+.flat3d .stack{transform:translate3d(calc(var(--ax,0)*1px),calc(var(--ay,0)*1px),0)}
+.flat3d .lyr{will-change:auto}
 </style>
 </head>
 <body>
