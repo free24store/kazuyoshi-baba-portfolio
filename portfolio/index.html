@@ -664,7 +664,7 @@ function startPreview(box, id, flagEl){
     if (!wrap.isConnected) return;
     const bar = wrap.querySelector(".bar b");
     const pl = new YT.Player(wrap.firstChild, {
-      videoId: id, host: "https://www.youtube-nocookie.com",
+      videoId: id,
       playerVars: {autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, iv_load_policy: 3, fs: 0},
       events: {
         onReady: e => { e.target.mute(); e.target.setPlaybackRate(FF_RATE); e.target.playVideo(); },
@@ -675,6 +675,9 @@ function startPreview(box, id, flagEl){
       }
     });
     wrap._pl = pl; wrap._t0 = Date.now();
+    /* 操作用の接続が来なくても、読み込み完了後に表示（自動再生はURL指定で動く） */
+    const ifr = wrap.querySelector("iframe");
+    if (ifr) ifr.addEventListener("load", () => setTimeout(() => wrap.classList.add("on"), 1500));
     wrap._hop = setInterval(() => { try { const d = pl.getDuration(), t = pl.getCurrentTime(); if (!d) return;
       const nx = t + FF_HOP >= d - .5 ? 0 : t + FF_HOP; pl.seekTo(nx, true); bar.style.width = (nx / d * 100) + "%"; } catch (_) {} }, FF_EVERY);
     /* 再生開始のイベントが届かないことがあるので、状態を定期確認して表示する */
