@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="作った動画をYouTube・Instagramリール・TikTokの3媒体へ1日3本ずつ予約投稿する仕組みを早々に構築し、1年間伴走する動画クリエイター向けプログラム。30名限定。">
+<meta property="og:title" content="SOMME 自動化収益プログラム">
+<meta property="og:description" content="仕組みは早々に完成。構築に伴走します。動画クリエイター30名限定。">
+<meta property="og:image" content="https://somme.shop/portfolio/assets/ogp.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://somme.shop/portfolio/program/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>SOMME 自動化収益プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Space+Grotesk:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: same world as the instructor's psychedelic portfolio
+   IDEA a night broadcast from the portfolio's graffiti tunnel: smoke, light dust, neon marker titles
+   PICTURE the portfolio hero art full-bleed, then a neon route of the build flow and a 21-slot weekly board
+   COLOUR #0d0a18 ground, white ink, pink / violet / cyan / lime / amber neon as in the portfolio
+   TYPE Permanent Marker (titles, Latin) + Zen Kaku Gothic New (Japanese) + Space Grotesk (labels)
+   LAYOUT hero image band with copy over its dark lower half; sections stack, two columns on laptop, one on phone */
+:root{color-scheme:dark;--bg:#0d0a18;--ink:#fff;--mute:#cdc6e6;--line:rgba(255,255,255,.18);--glass:rgba(20,16,32,.6);--pink:#ff2bd6;--violet:#8b3dff;--cyan:#19e3ff;--lime:#b6ff2e;--amber:#ffb21a;--rainbow:linear-gradient(90deg,var(--pink),var(--amber),var(--lime),var(--cyan),var(--violet),var(--pink));--extrude:0 1px 0 #d9c9ff,0 2px 0 #b79cf5,0 3px 0 #9672e6,0 4px 0 #764fd3,0 5px 0 #5731b8,0 6px 0 #3b1996,0 7px 0 #260c70,0 16px 28px rgba(0,0,0,.65)}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:500 16px/1.8 "Zen Kaku Gothic New","Space Grotesk",system-ui,sans-serif;margin:0;overflow-x:clip}
+#smoke,#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#dust{mix-blend-mode:screen}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{position:relative;z-index:2}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(4vw,16px);background:linear-gradient(rgba(13,10,24,.85),rgba(13,10,24,0));backdrop-filter:blur(6px)}
+.me{display:flex;align-items:center;gap:10px;font:700 13px "Space Grotesk",sans-serif;letter-spacing:.08em;text-decoration:none}
+.me img{width:34px;height:34px;border-radius:50%;border:1px solid var(--line)}
+.navl{display:flex;gap:18px;font:700 12px "Space Grotesk",sans-serif;letter-spacing:.08em}
+.navl a{text-decoration:none;opacity:.85}.navl a:hover{opacity:1;color:var(--cyan)}
+.hero{position:relative;margin-top:-58px;padding-top:0}
+.hero .art{position:relative;height:clamp(340px,40vw,780px);margin-left:calc(-1*max(5vw,16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(5vw,16px,env(safe-area-inset-right,0px)));background:url(../assets/hero-0.jpg) 42% 30%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%)}
+.hero .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,10,24,.55) 0%,rgba(13,10,24,0) 18%)}
+.hero .wrap{position:relative;width:100%;margin-top:clamp(-140px,-8vw,-40px)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font:700 12px "Space Grotesk",sans-serif;letter-spacing:.08em;backdrop-filter:blur(6px)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.hero h1{font:900 clamp(32px,5vw,64px)/1.2 "Zen Kaku Gothic New",sans-serif;letter-spacing:-.01em;margin:18px 0 0;max-width:15em;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.hero h1 b{background:var(--rainbow);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:200% 0}}
+.lead{font-size:clamp(16px,1.6vw,18px);color:var(--mute);max-width:38em;margin:18px 0 0}
+.lead strong{color:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.fact{padding:12px 18px;border-radius:16px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.fact b{display:block;font:400 clamp(26px,3vw,34px)/1.1 "Permanent Marker",cursive;text-shadow:var(--extrude);white-space:nowrap}
+.fact span{font-size:13px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:700 14px "Space Grotesk","Zen Kaku Gothic New",sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(6px);transition:transform .2s,box-shadow .2s}
+.btn.main{background:#fff;color:#0d0a18;border-color:#fff;box-shadow:0 0 0 0 rgba(255,43,214,.6)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(139,61,255,.45)}
+.btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.eye{font:700 12px "Space Grotesk",sans-serif;letter-spacing:.14em;color:var(--mute);display:flex;align-items:center;gap:10px}
+.eye::before{content:"";width:28px;height:1px;background:var(--mute)}
+.tt{font:400 clamp(40px,6.4vw,76px)/1.05 "Permanent Marker",cursive;letter-spacing:.02em;margin:10px 0 6px;text-shadow:var(--extrude)}
+.sub{font:900 clamp(20px,2.4vw,28px)/1.4 "Zen Kaku Gothic New",sans-serif;margin:0 0 14px}
+.intro{color:var(--mute);max-width:40em;margin:0 0 32px}
+.route{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:28px;height:3px;background:var(--rainbow);background-size:200% 100%;animation:flow 6s linear infinite;border-radius:3px;opacity:.9;filter:drop-shadow(0 0 6px rgba(255,43,214,.6))}
+.stop{position:relative;padding-top:66px}
+.stop .dot{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:var(--bg);border:3px solid var(--c);box-shadow:0 0 16px var(--c);display:grid;place-items:center;font:700 14px "Space Grotesk",sans-serif}
+.stop h3{font:900 17px/1.4 "Zen Kaku Gothic New",sans-serif;margin:0 0 6px;text-align:center}
+.stop p{margin:0;font-size:14px;line-height:1.65;color:var(--mute);text-align:center}
+.stop .who{display:block;margin-top:8px;text-align:center;font:700 11px "Space Grotesk",sans-serif;letter-spacing:.1em;color:var(--c)}
+.note{margin-top:30px;padding:18px 22px;border-radius:18px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.note b{font:400 22px "Permanent Marker",cursive;color:var(--lime);text-shadow:0 0 12px rgba(182,255,46,.5)}
+.board{border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);padding:20px clamp(12px,2vw,26px) 16px}
+.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:14px;color:var(--mute);margin-bottom:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.grid{display:grid;grid-template-columns:3.4em repeat(7,minmax(0,1fr));gap:6px}
+.grid .d{font:700 13px "Space Grotesk","Zen Kaku Gothic New",sans-serif;color:var(--mute);text-align:center}
+.grid .t{font:600 12px "Space Grotesk",sans-serif;color:var(--mute);align-self:center;white-space:nowrap}
+.slot{position:relative;height:58px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;gap:5px;overflow:hidden}
+.slot i{width:9px;height:9px;border-radius:50%;opacity:.3;transition:opacity .4s,box-shadow .4s}
+.slot.on i{opacity:1;box-shadow:0 0 8px currentColor}
+.slot.hit{animation:hit 1.2s ease-out}
+@keyframes hit{0%{background:rgba(255,43,214,.35)}100%{background:rgba(255,255,255,.04)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.card{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/2;background:url(../assets/hero-0.jpg) 70% center/cover}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(13,10,24,.9))}
+.card .cap{position:absolute;left:18px;right:18px;bottom:14px;z-index:1;display:flex;align-items:center;gap:12px}
+.card .cap img{width:52px;height:52px;border-radius:50%;border:2px solid #fff}
+.card .cap b{display:block;font:400 22px/1.1 "Permanent Marker",cursive}
+.card .cap span{font-size:13px;color:var(--mute)}
+.name{font:900 clamp(26px,3vw,36px)/1.3 "Zen Kaku Gothic New",sans-serif;margin:0}
+.name small{display:block;font:700 13px "Space Grotesk",sans-serif;letter-spacing:.12em;color:var(--mute)}
+.about p{color:var(--mute);margin:14px 0 0}
+.about p strong{color:#fff}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.acts a{display:block;padding:12px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line);text-decoration:none;font-size:14px;line-height:1.5}
+.acts a b{display:block;font:700 12px "Space Grotesk",sans-serif;letter-spacing:.08em;color:var(--cyan)}
+.acts a:hover{border-color:var(--pink)}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.item{padding:22px;border-radius:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.item h3{font:900 18px/1.45 "Zen Kaku Gothic New",sans-serif;margin:8px 0 6px}
+.item p{margin:0;color:var(--mute);font-size:14px;line-height:1.7}
+.tag{font:700 11px "Space Grotesk",sans-serif;letter-spacing:.12em;color:var(--lime)}
+.tag.opt{color:var(--amber)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 12px "Space Grotesk",sans-serif;letter-spacing:.1em;color:var(--mute)}
+td.n{white-space:nowrap;font-weight:700}
+.fit{display:grid;gap:10px}
+.fit div{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.04);border-left:3px solid var(--cyan)}
+.fit div.no{border-left-color:var(--pink);color:var(--mute)}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--violet);box-shadow:0 0 12px rgba(139,61,255,.6);font:700 15px "Space Grotesk",sans-serif}
+.warn{padding:24px;border-radius:20px;background:rgba(255,43,214,.08);border:1px solid rgba(255,43,214,.45)}
+.warn h3{font:900 20px "Zen Kaku Gothic New",sans-serif;margin:0 0 8px}
+.warn ul{margin:0;padding-left:1.2em;color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0;color:var(--mute)}
+.law td:first-child{width:13em;font-weight:700;color:var(--mute)}
+.qr{width:112px;height:112px;border-radius:12px;background:#fff;padding:6px}
+@media(max-width:860px),(hover:none) and (pointer:coarse){.qr{display:none}}
+.line-cta{position:relative;display:inline-flex;border-radius:999px;padding:3px;text-decoration:none;background:conic-gradient(from var(--ang,0deg),var(--pink),var(--amber),var(--lime),var(--cyan),var(--violet),var(--pink));animation:spin 4s linear infinite;box-shadow:0 0 28px rgba(255,43,214,.55),0 0 60px rgba(25,227,255,.25);transition:transform .2s,box-shadow .2s}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.line-cta:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 40px rgba(255,43,214,.8),0 0 90px rgba(25,227,255,.45)}
+.line-cta:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.lc-in{display:flex;align-items:center;gap:14px;padding:14px 26px 14px 16px;border-radius:999px;background:linear-gradient(135deg,#06c755,#04a648);color:#fff}
+.lc-ic{width:42px;height:42px;padding:9px;border-radius:50%;background:#fff;color:#06c755;flex:none;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.lc-t{display:flex;flex-direction:column;line-height:1.3}
+.lc-t b{font:900 clamp(18px,2vw,22px) "Zen Kaku Gothic New",sans-serif;letter-spacing:.02em}
+.lc-t small{font-size:12px;opacity:.92}
+.lc-ar{font:700 22px "Space Grotesk",sans-serif;margin-left:6px;transition:transform .2s}
+.line-cta:hover .lc-ar{transform:translateX(4px)}
+.float-line{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:8px;padding:12px 18px 12px 12px;border-radius:999px;background:#06c755;color:#fff;text-decoration:none;font:900 14px "Zen Kaku Gothic New",sans-serif;box-shadow:0 0 0 3px rgba(255,255,255,.15),0 0 24px rgba(6,199,85,.7),0 8px 24px rgba(0,0,0,.5);animation:pulse 2.4s ease-in-out infinite}
+.float-line svg{width:26px;height:26px;padding:5px;border-radius:50%;background:#fff;color:#06c755}
+@keyframes pulse{50%{box-shadow:0 0 0 3px rgba(255,255,255,.15),0 0 40px rgba(6,199,85,1),0 8px 24px rgba(0,0,0,.5)}}
+@media(prefers-reduced-motion:reduce){.line-cta,.float-line{animation:none}}
+footer .final{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+footer small{display:block;margin-top:32px;color:var(--mute)}
+@media(max-width:980px){.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.route::before{display:none}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.two,.about{grid-template-columns:minmax(0,1fr)}.navl{display:none}}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr)}.stop{padding:0 0 0 56px}.stop .dot{left:0;top:0;transform:none}.stop h3,.stop p,.stop .who{text-align:left}.items{grid-template-columns:minmax(0,1fr)}.acts{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:2.8em repeat(7,minmax(0,1fr));gap:4px}.slot{height:42px;gap:3px}.slot i{width:6px;height:6px}table{font-size:14px}th,td{padding:10px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}.law td:first-child{width:auto}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fact{padding:10px 12px}.fact b{font-size:22px}.fact span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.hero h1 b,.route::before{animation:none}.slot.hit{animation:none}}
+</style>
+
+</head>
+<body>
+<canvas id="smoke" aria-hidden="true"></canvas>
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<nav>
+ <a class="me" href="https://somme.shop/portfolio/"><img src="../assets/icon.jpg" alt="">KAZUYOSHI BABA</a>
+ <div class="navl"><a href="#flow">FLOW</a><a href="#about">ABOUT</a><a href="#program">PROGRAM</a><a href="#join">JOIN</a></div>
+</nav>
+
+<header class="hero band">
+ <div class="art" role="img" aria-label="蝶の羽とフードの人物を描いたサイケデリックなメインビジュアル"></div>
+ <div class="wrap">
+  <span class="chip"><i></i>SOMME 自動化収益プログラム ・ 30名限定</span>
+  <h1>世界発信できる動画、<br><b>出稿まで自動化</b>できていますか？</h1>
+  <p class="lead">作った動画を、YouTube・Instagramリール・TikTokの3媒体へ1日3本ずつ予約投稿する。<strong>その仕組みは早々に完成します。</strong>あとは私が、あなたの構築に伴走します。</p>
+  <div class="facts">
+   <div class="fact"><b>¥50,000</b><span>参加費・1年間（税込）</span></div>
+   <div class="fact"><b>30</b><span>名（社）限定</span></div>
+   <div class="fact"><b>∞</b><span>期間中の質問</span></div>
+  </div>
+  <div class="cta">
+   <a class="line-cta" href="https://lin.ee/rdwu4mE"><span class="lc-in"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4V21l3.4-2.3c.8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z" fill="currentColor"/></svg><span class="lc-t"><b>公式LINEで相談する</b><small>友だち追加して「相談希望」と送るだけ</small></span><span class="lc-ar" aria-hidden="true">→</span></span></a>
+   <a class="btn" href="https://somme.shop/portfolio/">ポートフォリオを見る</a>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="band" id="flow">
+ <div class="wrap">
+  <div class="eye">01 — THE FLOW</div>
+  <h2 class="tt">Build Flow</h2>
+  <p class="sub">構築の流れは、この6ステップだけ。</p>
+  <p class="intro">私のポートフォリオとサイケデリック・ショートの毎日投稿も、この流れで回しています。人がやるのは「作る」と「選ぶ」。下書き・説明文・予約は、仕組みとAIに任せます。</p>
+  <div class="route">
+   <div class="stop" style="--c:var(--pink)"><span class="dot">1</span><h3>AIで企画</h3><p>週1回、7日分21本の企画を作る</p><span class="who">GEMINI × CHATGPT × CLAUDE</span></div>
+   <div class="stop" style="--c:var(--amber)"><span class="dot">2</span><h3>制作</h3><p>縦型・60秒以内で書き出す</p><span class="who">YOU</span></div>
+   <div class="stop" style="--c:var(--lime)"><span class="dot">3</span><h3>保存</h3><p>決めた名前でドライブへ</p><span class="who">GOOGLE DRIVE</span></div>
+   <div class="stop" style="--c:var(--cyan)"><span class="dot">4</span><h3>予約</h3><p>3媒体へまとめて予約投稿</p><span class="who">AUTO</span></div>
+   <div class="stop" style="--c:var(--violet)"><span class="dot">5</span><h3>ポートフォリオ</h3><p>作品を1ページの名刺に</p><span class="who">LP</span></div>
+   <div class="stop" style="--c:var(--pink)"><span class="dot">6</span><h3>振り返り</h3><p>週15分、数字を見て次へ</p><span class="who">AI × YOU</span></div>
+  </div>
+  <div class="note"><b>Fast Setup</b><span>仕組みづくりは早々に終わります。残りの期間は、仕組みが回り続けるように私が伴走します。</span></div>
+ </div>
+</section>
+
+<section class="band" id="weekly">
+ <div class="wrap">
+  <div class="eye">02 — WEEKLY 21</div>
+  <h2 class="tt">Weekly 21</h2>
+  <p class="sub">1回の予約で、1週間21本が3媒体へ。</p>
+  <div class="board" aria-label="1週間21本の予約投稿の図">
+   <div class="bhead"><span>時間帯は例です。投稿時間は参加者ごとに決めます。</span><span class="legend"><span><i style="background:var(--pink)"></i>YouTubeショート</span><span><i style="background:var(--cyan)"></i>Instagramリール</span><span><i style="background:var(--amber)"></i>TikTok</span></span></div>
+   <div class="grid" id="grid"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="about">
+ <div class="wrap about">
+  <a class="card" href="https://somme.shop/portfolio/" aria-label="馬場和義のポートフォリオを開く">
+   <div class="cap"><img src="../assets/icon.jpg" alt=""><div><b>Psychedelic Trip</b><span>somme.shop/portfolio ↗</span></div></div>
+  </a>
+  <div>
+   <div class="eye">03 — ABOUT</div>
+   <h2 class="tt">Who I Am</h2>
+   <p class="name"><small>KAZUYOSHI BABA</small>馬場和義</p>
+   <p>会社員を辞めて約15年、独立して活動しています。映像、Web、ビジネスをすべて一人で手がけ、<strong>ひとりでどこまで行けるか</strong>を試し続けています。</p>
+   <p>サイケデリック映像シリーズ「Psychedelic Trip」をほぼ毎日公開中。このプログラムでお伝えする仕組みは、私自身が毎日使っている仕組みそのものです。</p>
+   <div class="acts">
+    <a href="https://www.youtube.com/@kazuyoshi_baba"><b>YOUTUBE</b>没入型サイケデリック映像</a>
+    <a href="https://www.tiktok.com/@kazuyoshi_baba"><b>TIKTOK</b>日々のショート</a>
+    <a href="https://somme.shop/F24s/"><b>F24s</b>独立を支える学校</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="program">
+ <div class="wrap">
+  <div class="eye">04 — PROGRAM</div>
+  <h2 class="tt">What You Get</h2>
+  <p class="sub">参加費5万円（税込）に含まれるもの</p>
+  <div class="items">
+   <div class="item"><span class="tag">INCLUDED</span><h3>自動化構築の教科書</h3><p>AIでの企画から3媒体の予約、振り返りまでの手順書。指示文のひな形つき。</p></div>
+   <div class="item"><span class="tag">INCLUDED</span><h3>構築の伴走・質問無制限</h3><p>仕組みが動くまで一緒に組み立て、その後も1年間、何度でも質問できます。</p></div>
+   <div class="item"><span class="tag">INCLUDED</span><h3>3媒体・1日3本の予約運用</h3><p>YouTube・リール・TikTokへ、無理なく出し続ける流れを身につけます。</p></div>
+   <div class="item"><span class="tag">INCLUDED</span><h3>ポートフォリオLPの作り方</h3><p>私のポートフォリオのように、作品とアカウントを1ページにまとめます。</p></div>
+   <div class="item"><span class="tag">OPTIONAL</span><h3>共同チャンネル・グループ展・懇親会</h3><p>参加クリエイターで世界に向けて発信します。参加は任意、実費は企画ごとにご案内。</p></div>
+   <div class="item"><span class="tag opt">OPTION ・ 月3万円</span><h3>ポートフォリオLP制作代行</h3><p>作る時間がない方は、SOMMEが制作と更新をお受けします。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <div class="eye">05 — COST</div>
+   <h2 class="tt">Cost</h2>
+   <p class="intro">参加費のほか、AIツール代が毎月かかります。AIツールは各社へ直接お支払いください。金額はすべて税込です。</p>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>費用</th><th>金額</th><th>必須か</th></tr></thead>
+    <tbody>
+     <tr><td data-l="費用">参加費（1年間）</td><td class="n" data-l="金額">5万円</td><td data-l="必須か">必須</td></tr>
+     <tr><td data-l="費用">AIツール（Google・ChatGPT・Claude）</td><td class="n" data-l="金額">月1〜2万円の目安</td><td data-l="必須か">必須</td></tr>
+     <tr><td data-l="費用">2年目以降の更新</td><td class="n" data-l="金額">5万円／年</td><td data-l="必須か">任意・自動更新なし</td></tr>
+     <tr><td data-l="費用">ポートフォリオLP制作代行</td><td class="n" data-l="金額">月3万円</td><td data-l="必須か">任意</td></tr>
+     <tr><td data-l="費用">共同企画・懇親会の実費</td><td class="n" data-l="金額">企画ごとに告知</td><td data-l="必須か">任意</td></tr>
+    </tbody>
+   </table></div>
+  </div>
+  <div>
+   <div class="eye">06 — FIT</div>
+   <h2 class="tt">For You?</h2>
+   <p class="intro">相談の場で向いていないと感じたら、正直にお伝えします。</p>
+   <div class="fit">
+    <div>自分の作品を、言葉の壁を越えて世界に届けたい</div>
+    <div>作るのは好きだが、投稿作業に時間を取られている</div>
+    <div>ほかのクリエイターと共同制作や展示をしたい</div>
+    <div class="no">すぐに確実な収入がほしい</div>
+    <div class="no">他人の動画の転載や、AIで似た動画を量産して稼ぎたい</div>
+    <div class="no">月1〜2万円のAIツール代が負担になる</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="join">
+ <div class="wrap two">
+  <div>
+   <div class="eye">07 — JOIN</div>
+   <h2 class="tt">Join</h2>
+   <p class="intro">相談しただけで申し込みになることはありません。</p>
+   <ol class="steps">
+    <li><div>公式LINEで「相談希望」と送る</div></li>
+    <li><div>オンラインで30分ほどの個別相談</div></li>
+    <li><div>案内資料と利用規約を受け取る</div></li>
+    <li><div>申込みフォームで料金と解約条件を確認して申し込む</div></li>
+    <li><div>銀行振込でお支払い</div></li>
+    <li><div>入金確認後3営業日以内に、教科書と質問窓口をご案内</div></li>
+   </ol>
+  </div>
+  <div class="warn">
+   <h3>収益は保証しません</h3>
+   <ul>
+    <li>再生数、登録者数、収益化審査の通過、収入額はいずれも約束しません。</li>
+    <li>YouTubeは、量産型や繰り返しの多い動画を収益化の対象外にしています。似た動画の大量投稿はスパムとして禁止されています。</li>
+    <li>各SNSの規約や予約投稿の仕様は、予告なく変わることがあります。</li>
+    <li>参加費は、仕事や報酬の紹介と引き換えではありません。</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="eye">08 — FAQ</div>
+  <h2 class="tt">FAQ</h2>
+  <details><summary>動画制作が初めてでも参加できますか。</summary><p>参加できます。ただし本プログラムは作品を出す仕組みが中心で、制作技術そのものの講座ではありません。</p></details>
+  <details><summary>仕組みはどのくらいで完成しますか。</summary><p>早々に完成します。かかる期間は、お持ちのアカウントや作品の準備状況によって変わります。完成後も1年間、運用と改善に伴走します。</p></details>
+  <details><summary>AIツールは3つとも必要ですか。</summary><p>教科書はGoogle・ChatGPT・Claudeを使う前提で書いています。すでに契約中のものがあればそのまま使えます。</p></details>
+  <details><summary>1年後に自動で更新されますか。</summary><p>自動更新はありません。更新を希望する方だけ、改めてお申し込みください（5万円／年、税込）。</p></details>
+  <details><summary>共同チャンネルで収益が出たらどうなりますか。</summary><p>企画ごとに、著作権と収益の分け方を書面で取り決めてから始めます。</p></details>
+  <details><summary>途中でやめた場合、返金はありますか。</summary><p>サービスの性質上、お客様都合によるキャンセル・返金はお受けしておりません。ただし、法律によりクーリング・オフや中途解約が認められる場合は、その定めに従います。</p></details>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="eye">09 — LEGAL</div>
+  <h2 class="sub">特定商取引法に基づく表記</h2>
+  <div class="scroll"><table class="law">
+   <tbody>
+    <tr><td>事業者名</td><td>SOMME合同会社</td></tr>
+    <tr><td>代表者または責任者</td><td>馬場和義</td></tr>
+    <tr><td>所在地</td><td>和歌山県和歌山市北野336-2</td></tr>
+    <tr><td>電話番号</td><td>090-8211-3847</td></tr>
+    <tr><td>メールアドレス</td><td>free24store@gmail.com</td></tr>
+    <tr><td>お問い合わせ</td><td><a href="https://lin.ee/rdwu4mE">公式LINE（lin.ee/rdwu4mE）</a></td></tr>
+    <tr><td>販売価格</td><td>参加費5万円（税込）。2年目以降の更新も同額（任意）。ポートフォリオLP制作代行は月額3万円（任意）</td></tr>
+    <tr><td>価格以外の負担</td><td>AIツール利用料（月1〜2万円の目安、各社へ直接支払い）、振込手数料、共同企画・懇親会の実費</td></tr>
+    <tr><td>支払時期・方法</td><td>銀行振込のみ。お申し込み後にご案内する口座へお振込みください。入金確認後にサービスを開始します（振込手数料はお客様負担）</td></tr>
+    <tr><td>提供時期</td><td>入金確認後、3営業日以内に教科書と質問窓口をご案内</td></tr>
+    <tr><td>提供期間</td><td>開始日から1年間。更新は任意で、自動更新なし</td></tr>
+    <tr><td>申込みの撤回・解除</td><td>サービスの性質上、お申し込み後のお客様都合によるキャンセル・返金はお受けしておりません。ただし、法律によりクーリング・オフや中途解約が認められる場合は、その定めに従います。</td></tr>
+    <tr><td>販売数量の制限</td><td>30名（社）まで</td></tr>
+    <tr><td>動作環境</td><td>パソコン（Windows または Mac）、インターネット回線、Googleアカウント</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <div class="final">
+   <h2 class="tt">Join The Trip</h2>
+   <div class="cta">
+    <a class="line-cta" href="https://lin.ee/rdwu4mE"><span class="lc-in"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4V21l3.4-2.3c.8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z" fill="currentColor"/></svg><span class="lc-t"><b>公式LINEで相談する</b><small>友だち追加して「相談希望」と送るだけ</small></span><span class="lc-ar" aria-hidden="true">→</span></span></a>
+    <img class="qr" src="line_qr.png" alt="公式LINEのQRコード" width="112" height="112">
+   </div>
+  </div>
+  <small>© SOMME合同会社 ・ <a href="https://somme.shop/">somme.shop</a> ・ <a href="https://somme.shop/portfolio/">Portfolio</a></small>
+ </div>
+</footer>
+
+<a class="float-line" href="https://lin.ee/rdwu4mE" aria-label="公式LINEで相談"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4V21l3.4-2.3c.8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z" fill="currentColor"/></svg>LINEで相談</a>
+<script>
+{
+ const days=['月','火','水','木','金','土','日'],times=['12:00','20:00','23:30'],cols=['var(--pink)','var(--cyan)','var(--amber)'];
+ const g=document.getElementById('grid');
+ let h='<div></div>'+days.map(d=>'<div class="d">'+d+'</div>').join('');
+ times.forEach((t,r)=>{h+='<div class="t">'+t+'</div>';days.forEach((d,c)=>{h+='<div class="slot on" data-i="'+(c*3+r)+'">'+cols.map(x=>'<i style="background:'+x+';color:'+x+'"></i>').join('')+'</div>'})});
+ g.innerHTML=h;
+ const slots=[...g.querySelectorAll('.slot')].sort((a,b)=>a.dataset.i-b.dataset.i);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduce){let k=0;setInterval(()=>{const s=slots[k%21];s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit');k++},650)}
+
+ const sm=document.getElementById('smoke'),du=document.getElementById('dust');
+ const sx=sm.getContext('2d'),dx=du.getContext('2d');
+ const hues=['255,43,214','139,61,255','25,227,255','182,255,46','255,178,26'];
+ let W=0,H=0,seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ const blobs=Array.from({length:7},(_,i)=>({x:rnd(),y:rnd(),r:.35+rnd()*.35,c:hues[i%5],a:rnd()*6.28,s:.0006+rnd()*.0008}));
+ const motes=Array.from({length:90},()=>({x:rnd(),y:rnd(),z:.3+rnd()*1.2,c:hues[Math.floor(rnd()*5)],p:rnd()*6.28}));
+ const size=()=>{W=innerWidth;H=innerHeight;sm.width=Math.round(W/3);sm.height=Math.round(H/3);du.width=W;du.height=H};
+ size();addEventListener('resize',size);
+ const frame=t=>{
+  const w=sm.width,hh=sm.height;sx.clearRect(0,0,w,hh);sx.globalCompositeOperation='lighter';
+  for(const b of blobs){const a=b.a+t*b.s;const x=(b.x+Math.sin(a)*.12)*w,y=(b.y+Math.cos(a*1.3)*.1)*hh,r=b.r*Math.max(w,hh);const gr=sx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba('+b.c+',.10)');gr.addColorStop(1,'rgba('+b.c+',0)');sx.fillStyle=gr;sx.fillRect(0,0,w,hh)}
+  dx.clearRect(0,0,W,H);
+  for(const m of motes){const y=((m.y-t*.00002*m.z)%1+1)%1*H,x=(m.x+Math.sin(t*.0003+m.p)*.01)*W,al=.35+.35*Math.sin(t*.002+m.p);dx.fillStyle='rgba('+m.c+','+al.toFixed(2)+')';dx.beginPath();dx.arc(x,y,m.z*1.4,0,6.28);dx.fill()}
+  if(!reduce)requestAnimationFrame(frame)};
+ requestAnimationFrame(frame);
+}
+</script>
+
+</body>
+</html>
