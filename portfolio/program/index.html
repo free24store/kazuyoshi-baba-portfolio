@@ -13,8 +13,8 @@
 <link rel="icon" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <title>SOMME 自動化収益プログラム</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Space+Grotesk:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&amp;family=Space+Grotesk:wght@400;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
 <style>
 /* VOICE occasion: same world as the instructor's psychedelic portfolio
    IDEA a night broadcast from the portfolio's graffiti tunnel: smoke, light dust, neon marker titles
@@ -44,6 +44,7 @@ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;just
 .hero .wrap{position:relative;width:100%;margin-top:clamp(-140px,-8vw,-40px)}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font:700 12px "Space Grotesk",sans-serif;letter-spacing:.08em;backdrop-filter:blur(6px)}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink)}
+h1,h2,h3,.sub{text-wrap:balance}
 .hero h1{font:900 clamp(32px,5vw,64px)/1.2 "Zen Kaku Gothic New",sans-serif;letter-spacing:-.01em;margin:18px 0 0;max-width:15em;text-shadow:0 4px 24px rgba(0,0,0,.6)}
 .hero h1 b{background:var(--rainbow);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
 @keyframes flow{to{background-position:200% 0}}
@@ -146,218 +147,205 @@ footer .final{display:flex;flex-wrap:wrap;justify-content:space-between;align-it
 footer small{display:block;margin-top:32px;color:var(--mute)}
 @media(max-width:980px){.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.route::before{display:none}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.two,.about{grid-template-columns:minmax(0,1fr)}.navl{display:none}}
-@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr)}.stop{padding:0 0 0 56px}.stop .dot{left:0;top:0;transform:none}.stop h3,.stop p,.stop .who{text-align:left}.items{grid-template-columns:minmax(0,1fr)}.acts{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:2.8em repeat(7,minmax(0,1fr));gap:4px}.slot{height:42px;gap:3px}.slot i{width:6px;height:6px}table{font-size:14px}th,td{padding:10px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}.law td:first-child{width:auto}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fact{padding:10px 12px}.fact b{font-size:22px}.fact span{font-size:12px}}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr)}.stop{padding:0 0 0 56px}.stop .dot{left:0;top:0;transform:none}.stop h3,.stop p,.stop .who{text-align:left}.items{grid-template-columns:minmax(0,1fr)}.acts{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:2.8em repeat(7,minmax(0,1fr));gap:4px}.slot{height:42px;gap:3px}.slot i{width:6px;height:6px}table{font-size:14px}th,td{padding:10px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}.law tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.law td{display:block;border:0;padding:2px 0}.law td:first-child{width:auto;font-size:12px}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fact{padding:10px 12px}.fact b{font-size:22px}.fact span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.hero h1 b,.route::before{animation:none}.slot.hit{animation:none}}
 </style>
-
 </head>
 <body>
-<canvas id="smoke" aria-hidden="true"></canvas>
-<canvas id="dust" aria-hidden="true"></canvas>
-
+<canvas aria-hidden="true" id="smoke"></canvas>
+<canvas aria-hidden="true" id="dust"></canvas>
 <nav>
- <a class="me" href="https://somme.shop/portfolio/"><img src="../assets/icon.jpg" alt="">KAZUYOSHI BABA</a>
- <div class="navl"><a href="#flow">FLOW</a><a href="#about">ABOUT</a><a href="#program">PROGRAM</a><a href="#join">JOIN</a></div>
+<a class="me" href="https://somme.shop/portfolio/"><img alt="" src="../assets/icon.jpg"/>KAZUYOSHI BABA</a>
+<div class="navl"><a href="#flow">FLOW</a><a href="#about">ABOUT</a><a href="#program">PROGRAM</a><a href="#join">JOIN</a></div>
 </nav>
-
 <header class="hero band">
- <div class="art" role="img" aria-label="蝶の羽とフードの人物を描いたサイケデリックなメインビジュアル"></div>
- <div class="wrap">
-  <span class="chip"><i></i>SOMME 自動化収益プログラム ・ 30名限定</span>
-  <h1>世界発信できる動画、<br><b>出稿まで自動化</b>できていますか？</h1>
-  <p class="lead">作った動画を、YouTube・Instagramリール・TikTokの3媒体へ1日3本ずつ予約投稿する。<strong>その仕組みは早々に完成します。</strong>あとは私が、あなたの構築に伴走します。</p>
-  <div class="facts">
-   <div class="fact"><b>¥50,000</b><span>参加費・1年間（税込）</span></div>
-   <div class="fact"><b>30</b><span>名（社）限定</span></div>
-   <div class="fact"><b>∞</b><span>期間中の質問</span></div>
-  </div>
-  <div class="cta">
-   <a class="line-cta" href="https://lin.ee/rdwu4mE"><span class="lc-in"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4V21l3.4-2.3c.8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z" fill="currentColor"/></svg><span class="lc-t"><b>公式LINEで相談する</b><small>友だち追加して「相談希望」と送るだけ</small></span><span class="lc-ar" aria-hidden="true">→</span></span></a>
-   <a class="btn" href="https://somme.shop/portfolio/">ポートフォリオを見る</a>
-  </div>
- </div>
+<div aria-label="蝶の羽とフードの人物を描いたサイケデリックなメインビジュアル" class="art" role="img"></div>
+<div class="wrap">
+<span class="chip"><span style="word-break: keep-all; overflow-wrap: anywhere;"><i></i>SOMME 自動化収益​プログラム ・ 30名限定</span></span>
+<h1><span style="word-break: keep-all; overflow-wrap: anywhere;">世界発信できる​動画、<br/><b>出稿まで​自動化</b>できていますか？</span></h1>
+<p class="lead"><span style="word-break: keep-all; overflow-wrap: anywhere;">作った​動画を、​YouTube・Instagramリール・TikTokの​3媒体へ​1日3本ずつ予約投稿する。<strong>​その​仕組みは​早々に​完成します。</strong>​あとは​私が、​あなたの​構築に​伴走します。</span></p>
+<div class="facts">
+<div class="fact"><b>¥50,000</b><span><span style="word-break: keep-all; overflow-wrap: anywhere;">参加費・​1年間​（税込）</span></span></div>
+<div class="fact"><b>30</b><span><span style="word-break: keep-all; overflow-wrap: anywhere;">名​（社）​限定</span></span></div>
+<div class="fact"><b>∞</b><span><span style="word-break: keep-all; overflow-wrap: anywhere;">期間中の​質問</span></span></div>
+</div>
+<div class="cta">
+<a class="line-cta" href="https://lin.ee/rdwu4mE"><span class="lc-in"><svg aria-hidden="true" class="lc-ic" viewbox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4V21l3.4-2.3c.8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z" fill="currentColor"></path></svg><span class="lc-t"><b><span style="word-break: keep-all; overflow-wrap: anywhere;">公式LINEで​相談する</span></b><small><span style="word-break: keep-all; overflow-wrap: anywhere;">友だち追加して​「相談希望」と​送るだけ</span></small></span><span aria-hidden="true" class="lc-ar">→</span></span></a>
+<a class="btn" href="https://somme.shop/portfolio/">ポートフォリオを見る</a>
+</div>
+</div>
 </header>
-
 <main>
 <section class="band" id="flow">
- <div class="wrap">
-  <div class="eye">01 — THE FLOW</div>
-  <h2 class="tt">Build Flow</h2>
-  <p class="sub">構築の流れは、この6ステップだけ。</p>
-  <p class="intro">私のポートフォリオとサイケデリック・ショートの毎日投稿も、この流れで回しています。人がやるのは「作る」と「選ぶ」。下書き・説明文・予約は、仕組みとAIに任せます。</p>
-  <div class="route">
-   <div class="stop" style="--c:var(--pink)"><span class="dot">1</span><h3>AIで企画</h3><p>週1回、7日分21本の企画を作る</p><span class="who">GEMINI × CHATGPT × CLAUDE</span></div>
-   <div class="stop" style="--c:var(--amber)"><span class="dot">2</span><h3>制作</h3><p>縦型・60秒以内で書き出す</p><span class="who">YOU</span></div>
-   <div class="stop" style="--c:var(--lime)"><span class="dot">3</span><h3>保存</h3><p>決めた名前でドライブへ</p><span class="who">GOOGLE DRIVE</span></div>
-   <div class="stop" style="--c:var(--cyan)"><span class="dot">4</span><h3>予約</h3><p>3媒体へまとめて予約投稿</p><span class="who">AUTO</span></div>
-   <div class="stop" style="--c:var(--violet)"><span class="dot">5</span><h3>ポートフォリオ</h3><p>作品を1ページの名刺に</p><span class="who">LP</span></div>
-   <div class="stop" style="--c:var(--pink)"><span class="dot">6</span><h3>振り返り</h3><p>週15分、数字を見て次へ</p><span class="who">AI × YOU</span></div>
-  </div>
-  <div class="note"><b>Fast Setup</b><span>仕組みづくりは早々に終わります。残りの期間は、仕組みが回り続けるように私が伴走します。</span></div>
- </div>
+<div class="wrap">
+<div class="eye">01 — THE FLOW</div>
+<h2 class="tt">Build Flow</h2>
+<p class="sub"><span style="word-break: keep-all; overflow-wrap: anywhere;">構築の​流れは、​この​6ステップだけ。</span></p>
+<p class="intro"><span style="word-break: keep-all; overflow-wrap: anywhere;">私の​ポートフォリオと​サイケデリック・ショートの​毎日​投稿も、​この​流れで​回しています。​人が​やるのは​「作る」と​「選ぶ」。​下書き・説明文・予約は、​仕組みと​AIに​任せます。</span></p>
+<div class="route">
+<div class="stop" style="--c:var(--pink)"><span class="dot">1</span><h3><span style="word-break: keep-all; overflow-wrap: anywhere;">AIで​企画</span></h3><p><span style="word-break: keep-all; overflow-wrap: anywhere;">週1回、​7日分21本の​企画を​作る</span></p><span class="who">GEMINI × CHATGPT × CLAUDE</span></div>
+<div class="stop" style="--c:var(--amber)"><span class="dot">2</span><h3><span style="word-break: keep-all; overflow-wrap: anywhere;">制作</span></h3><p><span style="word-break: keep-all; overflow-wrap: anywhere;">縦型・60秒以内で​書き出す</span></p><span class="who">YOU</span></div>
+<div class="stop" style="--c:var(--lime)"><span class="dot">3</span><h3><span style="word-break: keep-all; overflow-wrap: anywhere;">保存</span></h3><p><span style="word-break: keep-all; overflow-wrap: anywhere;">決めた​名前で​ドライブへ</span></p><span class="who">GOOGLE DRIVE</span></div>
+<div class="stop" style="--c:var(--cyan)"><span class="dot">4</span><h3><span style="word-break: keep-all; overflow-wrap: anywhere;">予約</span></h3><p><span style="word-break: keep-all; overflow-wrap: anywhere;">3媒体へ​まとめて​予約投稿</span></p><span class="who">AUTO</span></div>
+<div class="stop" style="--c:var(--violet)"><span class="dot">5</span><h3><span style="word-break: keep-all; overflow-wrap: anywhere;">ポートフォリオ</span></h3><p><span style="word-break: keep-all; overflow-wrap: anywhere;">作品を​1ページの​名刺に</span></p><span class="who">LP</span></div>
+<div class="stop" style="--c:var(--pink)"><span class="dot">6</span><h3><span style="word-break: keep-all; overflow-wrap: anywhere;">振り返り</span></h3><p><span style="word-break: keep-all; overflow-wrap: anywhere;">週15分、​数字を​見て​次へ</span></p><span class="who">AI × YOU</span></div>
+</div>
+<div class="note"><b>Fast Setup</b><span><span style="word-break: keep-all; overflow-wrap: anywhere;">仕組みづくりは​早々に​終わります。​残りの​期間は、​仕組みが​回り続けるように​私が​伴走します。</span></span></div>
+</div>
 </section>
-
 <section class="band" id="weekly">
- <div class="wrap">
-  <div class="eye">02 — WEEKLY 21</div>
-  <h2 class="tt">Weekly 21</h2>
-  <p class="sub">1回の予約で、1週間21本が3媒体へ。</p>
-  <div class="board" aria-label="1週間21本の予約投稿の図">
-   <div class="bhead"><span>時間帯は例です。投稿時間は参加者ごとに決めます。</span><span class="legend"><span><i style="background:var(--pink)"></i>YouTubeショート</span><span><i style="background:var(--cyan)"></i>Instagramリール</span><span><i style="background:var(--amber)"></i>TikTok</span></span></div>
-   <div class="grid" id="grid"></div>
-  </div>
- </div>
+<div class="wrap">
+<div class="eye">02 — WEEKLY 21</div>
+<h2 class="tt">Weekly 21</h2>
+<p class="sub"><span style="word-break: keep-all; overflow-wrap: anywhere;">1回の​予約で、​1週間21本が​3媒体へ。</span></p>
+<div aria-label="1週間21本の予約投稿の図" class="board">
+<div class="bhead"><span><span style="word-break: keep-all; overflow-wrap: anywhere;">時間帯は​例です。​投稿時間は​参加者ごとに​決めます。</span></span><span class="legend"><span><i style="background:var(--pink)"></i>YouTubeショート</span><span><i style="background:var(--cyan)"></i>Instagramリール</span><span><i style="background:var(--amber)"></i>TikTok</span></span></div>
+<div class="grid" id="grid"></div>
+</div>
+</div>
 </section>
-
 <section class="band" id="about">
- <div class="wrap about">
-  <a class="card" href="https://somme.shop/portfolio/" aria-label="馬場和義のポートフォリオを開く">
-   <div class="cap"><img src="../assets/icon.jpg" alt=""><div><b>Psychedelic Trip</b><span>somme.shop/portfolio ↗</span></div></div>
-  </a>
-  <div>
-   <div class="eye">03 — ABOUT</div>
-   <h2 class="tt">Who I Am</h2>
-   <p class="name"><small>KAZUYOSHI BABA</small>馬場和義</p>
-   <p>会社員を辞めて約15年、独立して活動しています。映像、Web、ビジネスをすべて一人で手がけ、<strong>ひとりでどこまで行けるか</strong>を試し続けています。</p>
-   <p>サイケデリック映像シリーズ「Psychedelic Trip」をほぼ毎日公開中。このプログラムでお伝えする仕組みは、私自身が毎日使っている仕組みそのものです。</p>
-   <div class="acts">
-    <a href="https://www.youtube.com/@kazuyoshi_baba"><b>YOUTUBE</b>没入型サイケデリック映像</a>
-    <a href="https://www.tiktok.com/@kazuyoshi_baba"><b>TIKTOK</b>日々のショート</a>
-    <a href="https://somme.shop/F24s/"><b>F24s</b>独立を支える学校</a>
-   </div>
-  </div>
- </div>
+<div class="wrap about">
+<a aria-label="馬場和義のポートフォリオを開く" class="card" href="https://somme.shop/portfolio/">
+<div class="cap"><img alt="" src="../assets/icon.jpg"/><div><b>Psychedelic Trip</b><span>somme.shop/portfolio ↗</span></div></div>
+</a>
+<div>
+<div class="eye">03 — ABOUT</div>
+<h2 class="tt">Who I Am</h2>
+<p class="name"><span style="word-break: keep-all; overflow-wrap: anywhere;"><small>KAZUYOSHI BABA</small>馬場和義</span></p>
+<p><span style="word-break: keep-all; overflow-wrap: anywhere;">会社員を​辞めて​約15年、​独立して​活動しています。​映像、​Web、​ビジネスを​すべて​一人で​手がけ、<strong>​ひとりで​どこまで​行けるか</strong>を​試し続けています。</span></p>
+<p><span style="word-break: keep-all; overflow-wrap: anywhere;">サイケデリック映像シリーズ​「Psychedelic Trip」を​ほぼ​毎日​公開中。​この​プログラムで​お伝えする​仕組みは、​私自身が​毎日​使っている​仕組み​その​ものです。</span></p>
+<div class="acts">
+<a href="https://www.youtube.com/@kazuyoshi_baba"><span style="word-break: keep-all; overflow-wrap: anywhere;"><b>YOUTUBE</b>没入型サイケデリック映像</span></a>
+<a href="https://www.tiktok.com/@kazuyoshi_baba"><span style="word-break: keep-all; overflow-wrap: anywhere;"><b>TIKTOK</b>日々の​ショート</span></a>
+<a href="https://somme.shop/F24s/"><span style="word-break: keep-all; overflow-wrap: anywhere;"><b>F24s</b>独立を​支える​学校</span></a>
+</div>
+</div>
+</div>
 </section>
-
 <section class="band" id="program">
- <div class="wrap">
-  <div class="eye">04 — PROGRAM</div>
-  <h2 class="tt">What You Get</h2>
-  <p class="sub">参加費5万円（税込）に含まれるもの</p>
-  <div class="items">
-   <div class="item"><span class="tag">INCLUDED</span><h3>自動化構築の教科書</h3><p>AIでの企画から3媒体の予約、振り返りまでの手順書。指示文のひな形つき。</p></div>
-   <div class="item"><span class="tag">INCLUDED</span><h3>構築の伴走・質問無制限</h3><p>仕組みが動くまで一緒に組み立て、その後も1年間、何度でも質問できます。</p></div>
-   <div class="item"><span class="tag">INCLUDED</span><h3>3媒体・1日3本の予約運用</h3><p>YouTube・リール・TikTokへ、無理なく出し続ける流れを身につけます。</p></div>
-   <div class="item"><span class="tag">INCLUDED</span><h3>ポートフォリオLPの作り方</h3><p>私のポートフォリオのように、作品とアカウントを1ページにまとめます。</p></div>
-   <div class="item"><span class="tag">OPTIONAL</span><h3>共同チャンネル・グループ展・懇親会</h3><p>参加クリエイターで世界に向けて発信します。参加は任意、実費は企画ごとにご案内。</p></div>
-   <div class="item"><span class="tag opt">OPTION ・ 月3万円</span><h3>ポートフォリオLP制作代行</h3><p>作る時間がない方は、SOMMEが制作と更新をお受けします。</p></div>
-  </div>
- </div>
+<div class="wrap">
+<div class="eye">04 — PROGRAM</div>
+<h2 class="tt">What You Get</h2>
+<p class="sub"><span style="word-break: keep-all; overflow-wrap: anywhere;">参加費5万円​（税込）に​含まれる​もの</span></p>
+<div class="items">
+<div class="item"><span class="tag">INCLUDED</span><h3><span style="word-break: keep-all; overflow-wrap: anywhere;">自動化構築の​教科書</span></h3><p><span style="word-break: keep-all; overflow-wrap: anywhere;">AIでの​企画から​3媒体の​予約、​振り返りまでの​手順書。​指示文の​ひな​形つき。</span></p></div>
+<div class="item"><span class="tag">INCLUDED</span><h3><span style="word-break: keep-all; overflow-wrap: anywhere;">構築の​伴走・質問無制限</span></h3><p><span style="word-break: keep-all; overflow-wrap: anywhere;">仕組みが​動くまで​一緒に​組み立て、​その後も​1年間、​何度でも​質問できます。</span></p></div>
+<div class="item"><span class="tag">INCLUDED</span><h3><span style="word-break: keep-all; overflow-wrap: anywhere;">3媒体・1日3本の​予約運用</span></h3><p><span style="word-break: keep-all; overflow-wrap: anywhere;">YouTube・リール・TikTokへ、​無理なく​出し続ける​流れを​身に​つけます。</span></p></div>
+<div class="item"><span class="tag">INCLUDED</span><h3><span style="word-break: keep-all; overflow-wrap: anywhere;">ポートフォリオLPの​作り方</span></h3><p><span style="word-break: keep-all; overflow-wrap: anywhere;">私の​ポートフォリオのように、​作品と​アカウントを​1ページに​まとめます。</span></p></div>
+<div class="item"><span class="tag">OPTIONAL</span><h3><span style="word-break: keep-all; overflow-wrap: anywhere;">共同チャンネル・グループ展・懇親会</span></h3><p><span style="word-break: keep-all; overflow-wrap: anywhere;">参加クリエイターで​世界に​向けて​発信します。​参加は​任意、​実費は​企画ごとに​ご案内。</span></p></div>
+<div class="item"><span class="tag opt">OPTION ・ 月3万円</span><h3><span style="word-break: keep-all; overflow-wrap: anywhere;">ポートフォリオLP制作代行</span></h3><p><span style="word-break: keep-all; overflow-wrap: anywhere;">作る​時間が​ない方は、​SOMMEが​制作と​更新を​お受けします。</span></p></div>
+</div>
+</div>
 </section>
-
 <section class="band">
- <div class="wrap two">
-  <div>
-   <div class="eye">05 — COST</div>
-   <h2 class="tt">Cost</h2>
-   <p class="intro">参加費のほか、AIツール代が毎月かかります。AIツールは各社へ直接お支払いください。金額はすべて税込です。</p>
-   <div class="scroll"><table class="stack">
-    <thead><tr><th>費用</th><th>金額</th><th>必須か</th></tr></thead>
-    <tbody>
-     <tr><td data-l="費用">参加費（1年間）</td><td class="n" data-l="金額">5万円</td><td data-l="必須か">必須</td></tr>
-     <tr><td data-l="費用">AIツール（Google・ChatGPT・Claude）</td><td class="n" data-l="金額">月1〜2万円の目安</td><td data-l="必須か">必須</td></tr>
-     <tr><td data-l="費用">2年目以降の更新</td><td class="n" data-l="金額">5万円／年</td><td data-l="必須か">任意・自動更新なし</td></tr>
-     <tr><td data-l="費用">ポートフォリオLP制作代行</td><td class="n" data-l="金額">月3万円</td><td data-l="必須か">任意</td></tr>
-     <tr><td data-l="費用">共同企画・懇親会の実費</td><td class="n" data-l="金額">企画ごとに告知</td><td data-l="必須か">任意</td></tr>
-    </tbody>
-   </table></div>
-  </div>
-  <div>
-   <div class="eye">06 — FIT</div>
-   <h2 class="tt">For You?</h2>
-   <p class="intro">相談の場で向いていないと感じたら、正直にお伝えします。</p>
-   <div class="fit">
-    <div>自分の作品を、言葉の壁を越えて世界に届けたい</div>
-    <div>作るのは好きだが、投稿作業に時間を取られている</div>
-    <div>ほかのクリエイターと共同制作や展示をしたい</div>
-    <div class="no">すぐに確実な収入がほしい</div>
-    <div class="no">他人の動画の転載や、AIで似た動画を量産して稼ぎたい</div>
-    <div class="no">月1〜2万円のAIツール代が負担になる</div>
-   </div>
-  </div>
- </div>
+<div class="wrap two">
+<div>
+<div class="eye">05 — COST</div>
+<h2 class="tt">Cost</h2>
+<p class="intro"><span style="word-break: keep-all; overflow-wrap: anywhere;">参加費の​ほか、​AIツール代が​毎月かかります。​AIツールは​各社へ​直接お支払いください。​金額は​すべて​税込です。</span></p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>費用</th><th>金額</th><th>必須か</th></tr></thead>
+<tbody>
+<tr><td data-l="費用"><span style="word-break: keep-all; overflow-wrap: anywhere;">参加費​（1年間）</span></td><td class="n" data-l="金額"><span style="word-break: keep-all; overflow-wrap: anywhere;">5万円</span></td><td data-l="必須か"><span style="word-break: keep-all; overflow-wrap: anywhere;">必須</span></td></tr>
+<tr><td data-l="費用"><span style="word-break: keep-all; overflow-wrap: anywhere;">AIツール​（Google・ChatGPT・Claude）</span></td><td class="n" data-l="金額"><span style="word-break: keep-all; overflow-wrap: anywhere;">月1〜2万円の​目安</span></td><td data-l="必須か"><span style="word-break: keep-all; overflow-wrap: anywhere;">必須</span></td></tr>
+<tr><td data-l="費用"><span style="word-break: keep-all; overflow-wrap: anywhere;">2年目以降の​更新</span></td><td class="n" data-l="金額"><span style="word-break: keep-all; overflow-wrap: anywhere;">5万円／年</span></td><td data-l="必須か"><span style="word-break: keep-all; overflow-wrap: anywhere;">任意・​自動更新なし</span></td></tr>
+<tr><td data-l="費用"><span style="word-break: keep-all; overflow-wrap: anywhere;">ポートフォリオLP制作代行</span></td><td class="n" data-l="金額"><span style="word-break: keep-all; overflow-wrap: anywhere;">月3万円</span></td><td data-l="必須か"><span style="word-break: keep-all; overflow-wrap: anywhere;">任意</span></td></tr>
+<tr><td data-l="費用"><span style="word-break: keep-all; overflow-wrap: anywhere;">共同企画・懇親会の​実費</span></td><td class="n" data-l="金額"><span style="word-break: keep-all; overflow-wrap: anywhere;">企画ごとに​告知</span></td><td data-l="必須か"><span style="word-break: keep-all; overflow-wrap: anywhere;">任意</span></td></tr>
+</tbody>
+</table></div>
+</div>
+<div>
+<div class="eye">06 — FIT</div>
+<h2 class="tt">For You?</h2>
+<p class="intro"><span style="word-break: keep-all; overflow-wrap: anywhere;">相談の​場で​向いていないと​感じたら、​正直に​お伝えします。</span></p>
+<div class="fit">
+<div><span style="word-break: keep-all; overflow-wrap: anywhere;">自分の​作品を、​言葉の​壁を​越えて​世界に​届けたい</span></div>
+<div><span style="word-break: keep-all; overflow-wrap: anywhere;">作るのは​好きだが、​投稿作業に​時間を​取られている</span></div>
+<div><span style="word-break: keep-all; overflow-wrap: anywhere;">ほかの​クリエイターと​共同​制作や​展示を​したい</span></div>
+<div class="no"><span style="word-break: keep-all; overflow-wrap: anywhere;">すぐに​確実な​収入が​ほしい</span></div>
+<div class="no"><span style="word-break: keep-all; overflow-wrap: anywhere;">他人の​動画の​転載や、​AIで​似た​動画を​量産して​稼ぎたい</span></div>
+<div class="no"><span style="word-break: keep-all; overflow-wrap: anywhere;">月1〜2万円の​AIツール代が​負担に​なる</span></div>
+</div>
+</div>
+</div>
 </section>
-
 <section class="band" id="join">
- <div class="wrap two">
-  <div>
-   <div class="eye">07 — JOIN</div>
-   <h2 class="tt">Join</h2>
-   <p class="intro">相談しただけで申し込みになることはありません。</p>
-   <ol class="steps">
-    <li><div>公式LINEで「相談希望」と送る</div></li>
-    <li><div>オンラインで30分ほどの個別相談</div></li>
-    <li><div>案内資料と利用規約を受け取る</div></li>
-    <li><div>申込みフォームで料金と解約条件を確認して申し込む</div></li>
-    <li><div>銀行振込でお支払い</div></li>
-    <li><div>入金確認後3営業日以内に、教科書と質問窓口をご案内</div></li>
-   </ol>
-  </div>
-  <div class="warn">
-   <h3>収益は保証しません</h3>
-   <ul>
-    <li>再生数、登録者数、収益化審査の通過、収入額はいずれも約束しません。</li>
-    <li>YouTubeは、量産型や繰り返しの多い動画を収益化の対象外にしています。似た動画の大量投稿はスパムとして禁止されています。</li>
-    <li>各SNSの規約や予約投稿の仕様は、予告なく変わることがあります。</li>
-    <li>参加費は、仕事や報酬の紹介と引き換えではありません。</li>
-   </ul>
-  </div>
- </div>
+<div class="wrap two">
+<div>
+<div class="eye">07 — JOIN</div>
+<h2 class="tt">Join</h2>
+<p class="intro"><span style="word-break: keep-all; overflow-wrap: anywhere;">相談しただけで​申し込みに​なる​ことは​ありません。</span></p>
+<ol class="steps">
+<li><div><span style="word-break: keep-all; overflow-wrap: anywhere;">公式LINEで​「相談希望」と​送る</span></div></li>
+<li><div><span style="word-break: keep-all; overflow-wrap: anywhere;">オンラインで​30分ほどの​個別相談</span></div></li>
+<li><div><span style="word-break: keep-all; overflow-wrap: anywhere;">案内資料と​利用規約を​受け取る</span></div></li>
+<li><div><span style="word-break: keep-all; overflow-wrap: anywhere;">申込みフォームで​料金と​解約条件を​確認して​申し込む</span></div></li>
+<li><div><span style="word-break: keep-all; overflow-wrap: anywhere;">銀行振込で​お支払い</span></div></li>
+<li><div><span style="word-break: keep-all; overflow-wrap: anywhere;">入金確認後3営業日以内に、​教科書と​質問窓口を​ご案内</span></div></li>
+</ol>
+</div>
+<div class="warn">
+<h3><span style="word-break: keep-all; overflow-wrap: anywhere;">収益は​保証しません</span></h3>
+<ul>
+<li><span style="word-break: keep-all; overflow-wrap: anywhere;">再生数、​登録者数、​収益化審査の​通過、​収入額は​いずれも​約束しません。</span></li>
+<li><span style="word-break: keep-all; overflow-wrap: anywhere;">YouTubeは、​量産型や​繰り返しの​多い​動画を​収益化の​対象外に​しています。​似た​動画の​大量投稿は​スパムと​して​禁止されています。</span></li>
+<li><span style="word-break: keep-all; overflow-wrap: anywhere;">各SNSの​規約や​予約投稿の​仕様は、​予告なく​変わる​ことがあります。</span></li>
+<li><span style="word-break: keep-all; overflow-wrap: anywhere;">参加費は、​仕事や​報酬の​紹介と​引き換えではありません。</span></li>
+</ul>
+</div>
+</div>
 </section>
-
 <section class="band">
- <div class="wrap">
-  <div class="eye">08 — FAQ</div>
-  <h2 class="tt">FAQ</h2>
-  <details><summary>動画制作が初めてでも参加できますか。</summary><p>参加できます。ただし本プログラムは作品を出す仕組みが中心で、制作技術そのものの講座ではありません。</p></details>
-  <details><summary>仕組みはどのくらいで完成しますか。</summary><p>早々に完成します。かかる期間は、お持ちのアカウントや作品の準備状況によって変わります。完成後も1年間、運用と改善に伴走します。</p></details>
-  <details><summary>AIツールは3つとも必要ですか。</summary><p>教科書はGoogle・ChatGPT・Claudeを使う前提で書いています。すでに契約中のものがあればそのまま使えます。</p></details>
-  <details><summary>1年後に自動で更新されますか。</summary><p>自動更新はありません。更新を希望する方だけ、改めてお申し込みください（5万円／年、税込）。</p></details>
-  <details><summary>共同チャンネルで収益が出たらどうなりますか。</summary><p>企画ごとに、著作権と収益の分け方を書面で取り決めてから始めます。</p></details>
-  <details><summary>途中でやめた場合、返金はありますか。</summary><p>サービスの性質上、お客様都合によるキャンセル・返金はお受けしておりません。ただし、法律によりクーリング・オフや中途解約が認められる場合は、その定めに従います。</p></details>
- </div>
+<div class="wrap">
+<div class="eye">08 — FAQ</div>
+<h2 class="tt">FAQ</h2>
+<details><summary><span style="word-break: keep-all; overflow-wrap: anywhere;">動画制作が​初めてでも​参加できますか。</span></summary><p><span style="word-break: keep-all; overflow-wrap: anywhere;">参加できます。​ただし本​プログラムは​作品を​出す​仕組みが​中心で、​制作技術​その​ものの​講座ではありません。</span></p></details>
+<details><summary><span style="word-break: keep-all; overflow-wrap: anywhere;">仕組みは​どの​くらいで​完成しますか。</span></summary><p><span style="word-break: keep-all; overflow-wrap: anywhere;">早々に​完成します。​かかる​期間は、​お持ちの​アカウントや​作品の​準備状況に​よって​変わります。​完成後も​1年間、​運用と​改善に​伴走します。</span></p></details>
+<details><summary><span style="word-break: keep-all; overflow-wrap: anywhere;">AIツールは​3つとも​必要ですか。</span></summary><p><span style="word-break: keep-all; overflow-wrap: anywhere;">教科書は​Google・ChatGPT・Claudeを​使う​前提で​書いています。​すでに​契約中の​ものが​あれば​そのまま​使えます。</span></p></details>
+<details><summary><span style="word-break: keep-all; overflow-wrap: anywhere;">1年後に​自動で​更新されますか。</span></summary><p><span style="word-break: keep-all; overflow-wrap: anywhere;">自動更新は​ありません。​更新を​希望する​方だけ、​改めて​お申し込みください​（5万円／年、​税込）。</span></p></details>
+<details><summary><span style="word-break: keep-all; overflow-wrap: anywhere;">共同チャンネルで​収益が​出たら​どうなりますか。</span></summary><p><span style="word-break: keep-all; overflow-wrap: anywhere;">企画ごとに、​著作権と​収益の​分け方を​書面で​取り決めてから​始めます。</span></p></details>
+<details><summary><span style="word-break: keep-all; overflow-wrap: anywhere;">途中で​やめた​場合、​返金は​ありますか。</span></summary><p><span style="word-break: keep-all; overflow-wrap: anywhere;">サービスの​性質上、​お客様都合に​よる​キャンセル・返金は​お受けしておりません。​ただし、​法律により​クーリング・オフや​中途解約が​認められる​場合は、​その​定めに​従います。</span></p></details>
+</div>
 </section>
-
 <section class="band">
- <div class="wrap">
-  <div class="eye">09 — LEGAL</div>
-  <h2 class="sub">特定商取引法に基づく表記</h2>
-  <div class="scroll"><table class="law">
-   <tbody>
-    <tr><td>事業者名</td><td>SOMME合同会社</td></tr>
-    <tr><td>代表者または責任者</td><td>馬場和義</td></tr>
-    <tr><td>所在地</td><td>和歌山県和歌山市北野336-2</td></tr>
-    <tr><td>電話番号</td><td>090-8211-3847</td></tr>
-    <tr><td>メールアドレス</td><td>free24store@gmail.com</td></tr>
-    <tr><td>お問い合わせ</td><td><a href="https://lin.ee/rdwu4mE">公式LINE（lin.ee/rdwu4mE）</a></td></tr>
-    <tr><td>販売価格</td><td>参加費5万円（税込）。2年目以降の更新も同額（任意）。ポートフォリオLP制作代行は月額3万円（任意）</td></tr>
-    <tr><td>価格以外の負担</td><td>AIツール利用料（月1〜2万円の目安、各社へ直接支払い）、振込手数料、共同企画・懇親会の実費</td></tr>
-    <tr><td>支払時期・方法</td><td>銀行振込のみ。お申し込み後にご案内する口座へお振込みください。入金確認後にサービスを開始します（振込手数料はお客様負担）</td></tr>
-    <tr><td>提供時期</td><td>入金確認後、3営業日以内に教科書と質問窓口をご案内</td></tr>
-    <tr><td>提供期間</td><td>開始日から1年間。更新は任意で、自動更新なし</td></tr>
-    <tr><td>申込みの撤回・解除</td><td>サービスの性質上、お申し込み後のお客様都合によるキャンセル・返金はお受けしておりません。ただし、法律によりクーリング・オフや中途解約が認められる場合は、その定めに従います。</td></tr>
-    <tr><td>販売数量の制限</td><td>30名（社）まで</td></tr>
-    <tr><td>動作環境</td><td>パソコン（Windows または Mac）、インターネット回線、Googleアカウント</td></tr>
-   </tbody>
-  </table></div>
- </div>
+<div class="wrap">
+<div class="eye">09 — LEGAL</div>
+<h2 class="sub"><span style="word-break: keep-all; overflow-wrap: anywhere;">特定商取引法に​基づく​表記</span></h2>
+<div class="scroll"><table class="law">
+<tbody>
+<tr><td><span style="word-break: keep-all; overflow-wrap: anywhere;">事業者名</span></td><td><span style="word-break: keep-all; overflow-wrap: anywhere;">SOMME合同会社</span></td></tr>
+<tr><td><span style="word-break: keep-all; overflow-wrap: anywhere;">代表者または​責任者</span></td><td><span style="word-break: keep-all; overflow-wrap: anywhere;">馬場和義</span></td></tr>
+<tr><td><span style="word-break: keep-all; overflow-wrap: anywhere;">所在地</span></td><td><span style="word-break: keep-all; overflow-wrap: anywhere;">和歌山県和歌山市北野336-2</span></td></tr>
+<tr><td><span style="word-break: keep-all; overflow-wrap: anywhere;">電話番号</span></td><td>090-8211-3847</td></tr>
+<tr><td><span style="word-break: keep-all; overflow-wrap: anywhere;">メールアドレス</span></td><td>free24store@gmail.com</td></tr>
+<tr><td><span style="word-break: keep-all; overflow-wrap: anywhere;">お問い合わせ</span></td><td><span style="word-break: keep-all; overflow-wrap: anywhere;"><a href="https://lin.ee/rdwu4mE">公式LINE​（lin.ee/rdwu4mE）</a></span></td></tr>
+<tr><td><span style="word-break: keep-all; overflow-wrap: anywhere;">販売価格</span></td><td><span style="word-break: keep-all; overflow-wrap: anywhere;">参加費5万円​（税込）。​2年目以降の​更新も​同額​（任意）。​ポートフォリオLP制作代行は​月額3万円​（任意）</span></td></tr>
+<tr><td><span style="word-break: keep-all; overflow-wrap: anywhere;">価格以外の​負担</span></td><td><span style="word-break: keep-all; overflow-wrap: anywhere;">AIツール利用料​（月1〜2万円の​目安、​各社へ​直接支払い）、​振込手数料、​共同企画・懇親会の​実費</span></td></tr>
+<tr><td><span style="word-break: keep-all; overflow-wrap: anywhere;">支払時期・方法</span></td><td><span style="word-break: keep-all; overflow-wrap: anywhere;">銀行振込のみ。​お申し込み後に​ご案内する​口座へ​お振込みください。​入金確認後に​サービスを​開始します​（振込手数料は​お客様負担）</span></td></tr>
+<tr><td><span style="word-break: keep-all; overflow-wrap: anywhere;">提供時期</span></td><td><span style="word-break: keep-all; overflow-wrap: anywhere;">入金確認後、​3営業日以内に​教科書と​質問窓口を​ご案内</span></td></tr>
+<tr><td><span style="word-break: keep-all; overflow-wrap: anywhere;">提供期間</span></td><td><span style="word-break: keep-all; overflow-wrap: anywhere;">開始日から​1年間。​更新は​任意で、​自動更新なし</span></td></tr>
+<tr><td><span style="word-break: keep-all; overflow-wrap: anywhere;">申込みの​撤回・解除</span></td><td><span style="word-break: keep-all; overflow-wrap: anywhere;">サービスの​性質上、​お申し込み後の​お客様都合に​よる​キャンセル・返金は​お受けしておりません。​ただし、​法律により​クーリング・オフや​中途解約が​認められる​場合は、​その​定めに​従います。</span></td></tr>
+<tr><td><span style="word-break: keep-all; overflow-wrap: anywhere;">販売数量の​制限</span></td><td><span style="word-break: keep-all; overflow-wrap: anywhere;">30名​（社）まで</span></td></tr>
+<tr><td><span style="word-break: keep-all; overflow-wrap: anywhere;">動作環境</span></td><td><span style="word-break: keep-all; overflow-wrap: anywhere;">パソコン​（Windows または Mac）、​インターネット回線、​Googleアカウント</span></td></tr>
+</tbody>
+</table></div>
+</div>
 </section>
 </main>
-
 <footer class="band">
- <div class="wrap">
-  <div class="final">
-   <h2 class="tt">Join The Trip</h2>
-   <div class="cta">
-    <a class="line-cta" href="https://lin.ee/rdwu4mE"><span class="lc-in"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4V21l3.4-2.3c.8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z" fill="currentColor"/></svg><span class="lc-t"><b>公式LINEで相談する</b><small>友だち追加して「相談希望」と送るだけ</small></span><span class="lc-ar" aria-hidden="true">→</span></span></a>
-    <img class="qr" src="line_qr.png" alt="公式LINEのQRコード" width="112" height="112">
-   </div>
-  </div>
-  <small>© SOMME合同会社 ・ <a href="https://somme.shop/">somme.shop</a> ・ <a href="https://somme.shop/portfolio/">Portfolio</a></small>
- </div>
+<div class="wrap">
+<div class="final">
+<h2 class="tt">Join The Trip</h2>
+<div class="cta">
+<a class="line-cta" href="https://lin.ee/rdwu4mE"><span class="lc-in"><svg aria-hidden="true" class="lc-ic" viewbox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4V21l3.4-2.3c.8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z" fill="currentColor"></path></svg><span class="lc-t"><b><span style="word-break: keep-all; overflow-wrap: anywhere;">公式LINEで​相談する</span></b><small><span style="word-break: keep-all; overflow-wrap: anywhere;">友だち追加して​「相談希望」と​送るだけ</span></small></span><span aria-hidden="true" class="lc-ar">→</span></span></a>
+<img alt="公式LINEのQRコード" class="qr" height="112" src="line_qr.png" width="112"/>
+</div>
+</div>
+<small>© SOMME合同会社 ・ <a href="https://somme.shop/">somme.shop</a> ・ <a href="https://somme.shop/portfolio/">Portfolio</a></small>
+</div>
 </footer>
-
-<a class="float-line" href="https://lin.ee/rdwu4mE" aria-label="公式LINEで相談"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4V21l3.4-2.3c.8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z" fill="currentColor"/></svg>LINEで相談</a>
+<a aria-label="公式LINEで相談" class="float-line" href="https://lin.ee/rdwu4mE"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4V21l3.4-2.3c.8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z" fill="currentColor"></path></svg>LINEで相談</a>
 <script>
 {
  const days=['月','火','水','木','金','土','日'],times=['12:00','20:00','23:30'],cols=['var(--pink)','var(--cyan)','var(--amber)'];
