@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SOMME 自動化収益プログラム</title>
+<meta name="description" content="オリジナルの動画を、YouTube・Instagramリール・TikTokの3媒体へ1日3本ずつ自動で予約投稿。その仕組みを早々に組み上げる動画クリエイター向けプログラム。先着順・最大100名。">
+<meta property="og:title" content="オリジナルの動画を自動出稿して、世界を共に目指しませんか？">
+<meta property="og:description" content="SOMME 自動化収益プログラム。先着30名まで5万円（税込）。">
+<meta property="og:image" content="https://somme.shop/portfolio/assets/ogp.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://somme.shop/portfolio/program/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Space+Grotesk:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/*PFCSS*/
+/* ===== プログラムLP 追加分 ===== */
+html{scroll-padding-top:70px}
+.nav-line{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#06c755;color:#fff;font-size:.78rem;font-weight:900;box-shadow:0 4px 0 #04803a,0 10px 24px -6px rgba(6,199,85,.7);transition:transform .15s,box-shadow .15s}
+.nav-line:hover{transform:translateY(-2px);box-shadow:0 6px 0 #04803a,0 14px 30px -6px rgba(6,199,85,.8)}
+.nav-line svg{width:18px;height:18px}
+.hero h1.ja{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:clamp(2.1rem,5.6vw,4.9rem);line-height:1.18;letter-spacing:-.01em;text-wrap:balance;text-shadow:var(--extrude),0 0 60px rgba(255,43,214,.45)}
+.hero h1.ja .l2{display:inline;padding-left:0}
+.tiers-mini{display:flex;flex-wrap:wrap;gap:10px}
+.tm{padding:10px 16px;border-radius:16px;background:rgba(7,6,11,.55);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);line-height:1.3}
+.tm b{display:block;font:400 clamp(1.4rem,2.6vw,1.9rem) "Permanent Marker",cursive;text-shadow:var(--extrude);white-space:nowrap}
+.tm small{font-size:.74rem;color:var(--mute)}
+.tm.now{border-color:#fff;box-shadow:0 0 0 1px #fff,0 0 30px rgba(255,43,214,.55)}
+.tm.now small::before{content:"NOW ";font:700 .66rem "Space Grotesk";letter-spacing:.12em;color:var(--lime)}
+.line-cta{position:relative;display:inline-flex;border-radius:999px;padding:3px;background:conic-gradient(from var(--ang,0deg),var(--pink),var(--amber),var(--lime),var(--cyan),var(--violet),var(--pink));animation:lcspin 4s linear infinite;box-shadow:0 0 28px rgba(255,43,214,.55),0 0 60px rgba(25,227,255,.25);transition:transform .2s,box-shadow .2s}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes lcspin{to{--ang:360deg}}
+.line-cta:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 40px rgba(255,43,214,.8),0 0 90px rgba(25,227,255,.45)}
+.lc-in{display:flex;align-items:center;gap:14px;padding:14px 26px 14px 16px;border-radius:999px;background:linear-gradient(135deg,#06c755,#04a648);color:#fff}
+.lc-ic{width:42px;height:42px;padding:9px;border-radius:50%;background:#fff;color:#06c755;flex:none;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.lc-t{display:flex;flex-direction:column;line-height:1.3;text-align:left}
+.lc-t b{font:900 clamp(18px,2vw,22px) "Zen Kaku Gothic New",sans-serif}
+.lc-t small{display:block;font-size:12px;opacity:.92}
+.lc-ar{font:700 22px "Space Grotesk",sans-serif;transition:transform .2s}
+.line-cta:hover .lc-ar{transform:translateX(4px)}
+.float-line{position:fixed;right:clamp(14px,3vw,32px);bottom:calc(clamp(14px,3vw,32px) + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;padding:12px 18px 12px 12px;border-radius:999px;background:#06c755;color:#fff;font:900 14px "Zen Kaku Gothic New",sans-serif;box-shadow:0 6px 0 #04803a,0 0 24px rgba(6,199,85,.7);animation:lpulse 2.4s ease-in-out infinite}
+.float-line svg{width:26px;height:26px;padding:5px;border-radius:50%;background:#fff;color:#06c755}
+@keyframes lpulse{50%{box-shadow:0 6px 0 #04803a,0 0 44px rgba(6,199,85,1)}}
+.totop{bottom:calc(clamp(14px,3vw,32px) + 70px)}
+.route{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.route::before{content:"";position:absolute;left:5%;right:5%;top:30px;height:3px;border-radius:3px;background:var(--rainbow);background-size:300% 100%;animation:flow 6s linear infinite;filter:drop-shadow(0 0 8px rgba(255,43,214,.7))}
+.stop{position:relative;padding:72px 12px 18px;border-radius:18px;text-align:center}
+.stop .dot{position:absolute;top:8px;left:50%;margin-left:-22px;width:44px;height:44px;border-radius:50%;background:var(--bg);border:3px solid var(--c);box-shadow:0 0 18px var(--c),inset 0 0 12px var(--c);display:grid;place-items:center;font:700 15px "Space Grotesk";animation:bob 4.2s ease-in-out infinite}
+.stop:nth-child(2n) .dot{animation-delay:-1.4s}.stop:nth-child(3n) .dot{animation-delay:-2.8s}
+.stop h3{font-size:1.05rem;margin-bottom:6px}
+.stop p{font-size:.86rem;color:var(--mute);line-height:1.6}
+.stop .who{display:block;margin-top:8px;font:700 .66rem "Space Grotesk";letter-spacing:.12em;color:var(--c)}
+.fast{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:20px 24px;border-radius:20px;border:1px solid var(--line);background:rgba(36,28,60,.62);backdrop-filter:blur(8px)}
+.fast b{font:400 1.6rem "Permanent Marker",cursive;color:var(--lime);text-shadow:0 0 16px rgba(182,255,46,.6)}
+.board{position:relative;border-radius:22px;border:1px solid var(--line);background:rgba(36,28,60,.62);backdrop-filter:blur(8px);padding:20px clamp(12px,2vw,26px) 16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:.86rem;color:var(--mute);margin-bottom:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.wk{display:grid;grid-template-columns:3.4em repeat(7,minmax(0,1fr));gap:6px}
+.wk .d{font:700 13px "Space Grotesk","Zen Kaku Gothic New";color:var(--mute);text-align:center}
+.wk .t{font:600 12px "Space Grotesk";color:var(--mute);align-self:center;white-space:nowrap}
+.slot{height:58px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;gap:5px}
+.slot i{width:9px;height:9px;border-radius:50%;box-shadow:0 0 8px currentColor}
+.slot.hit{animation:hit 1.2s ease-out}
+@keyframes hit{0%{background:rgba(255,43,214,.45);transform:scale(1.08)}100%{background:rgba(255,255,255,.05);transform:none}}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.item{position:relative;padding:24px;border-radius:20px;border:1px solid var(--line);background:rgba(36,28,60,.62);backdrop-filter:blur(8px);box-shadow:0 6px 0 rgba(139,61,255,.28),0 22px 40px -18px rgba(0,0,0,.9)}
+.item:hover{border-color:rgba(255,255,255,.5);box-shadow:0 10px 0 rgba(255,43,214,.45),0 30px 50px -18px rgba(255,43,214,.5)}
+.item i{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;font-style:normal;font:700 15px "Space Grotesk";margin-bottom:14px;transform:translateZ(36px);box-shadow:0 10px 18px rgba(0,0,0,.5);animation:bob 4.2s ease-in-out infinite}
+.items .item:nth-child(6n+1) i{background:linear-gradient(135deg,var(--pink),var(--violet))}
+.items .item:nth-child(6n+2) i{background:linear-gradient(135deg,var(--amber),#ff4d4d)}
+.items .item:nth-child(6n+3) i{background:linear-gradient(135deg,var(--cyan),var(--lime))}
+.items .item:nth-child(6n+4) i{background:linear-gradient(135deg,var(--violet),var(--cyan))}
+.items .item:nth-child(6n+5) i{background:linear-gradient(135deg,var(--lime),var(--amber))}
+.items .item:nth-child(6n) i{background:linear-gradient(135deg,#ff4d4d,var(--pink))}
+.item h3{font-size:1.1rem;line-height:1.45;margin-bottom:6px;transform:translateZ(22px)}
+.item p{font-size:.9rem;color:var(--mute);transform:translateZ(16px)}
+.tag{display:block;font:700 .66rem "Space Grotesk";letter-spacing:.14em;color:var(--lime);margin-bottom:4px}
+.tag.opt{color:var(--amber)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.tier{position:relative;padding:26px 24px;border-radius:22px;border:1px solid var(--line);background:rgba(36,28,60,.62);backdrop-filter:blur(8px);box-shadow:0 6px 0 rgba(139,61,255,.28),0 22px 40px -18px rgba(0,0,0,.9);text-align:center}
+.tier .cap{font:700 .74rem "Space Grotesk";letter-spacing:.14em;color:var(--mute)}
+.tier .who2{font-weight:900;font-size:1.05rem;margin:6px 0 10px}
+.tier .yen{font:400 clamp(2.4rem,4.4vw,3.4rem)/1 "Permanent Marker",cursive;text-shadow:var(--extrude);white-space:nowrap}
+.tier .tax{display:block;margin-top:8px;font-size:.78rem;color:var(--mute)}
+.tier.now{border:2px solid transparent;background:linear-gradient(rgba(36,28,60,.92),rgba(36,28,60,.92)) padding-box,var(--rainbow) border-box;background-size:auto,300% 100%;animation:flow 6s linear infinite;box-shadow:0 0 40px rgba(255,43,214,.45),0 22px 40px -18px rgba(0,0,0,.9)}
+.tier .badge{position:absolute;top:-12px;left:50%;translate:-50% 0;padding:4px 12px;border-radius:999px;background:var(--lime);color:#0b0812;font:700 .7rem "Space Grotesk";letter-spacing:.12em;box-shadow:0 0 18px rgba(182,255,46,.7);white-space:nowrap}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th,.tbl td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font:700 .72rem "Space Grotesk";letter-spacing:.12em;color:var(--mute)}
+.tbl td.n{white-space:nowrap;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.fit{display:grid;gap:10px}
+.fit div{padding:12px 16px;border-radius:14px;background:rgba(36,28,60,.62);border-left:3px solid var(--cyan)}
+.fit div.no{border-left-color:var(--pink);color:var(--mute)}
+ol.steps{list-style:none;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--violet);box-shadow:0 0 14px rgba(139,61,255,.7);font:700 15px "Space Grotesk"}
+.warn{padding:24px;border-radius:20px;background:rgba(255,43,214,.08);border:1px solid rgba(255,43,214,.45)}
+.warn h3{font-size:1.2rem;margin-bottom:8px}
+.warn ul{padding-left:1.2em;color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px;color:var(--mute)}
+.law td:first-child{width:13em;font-weight:700;color:var(--mute)}
+.law a{text-decoration:underline}
+.cta .lead2{color:#ece8fa;margin-bottom:26px}
+.cta .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px}
+.qr{width:112px;height:112px;border-radius:12px;background:#fff;padding:6px}
+.intro{color:#ece8fa;max-width:44em;margin-bottom:28px}
+.sub-ja{font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:900;margin-top:10px}
+@media (max-width:980px){.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}.route::before{display:none}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .two{grid-template-columns:minmax(0,1fr)}
+  .tiers{grid-template-columns:minmax(0,1fr);gap:22px}
+  .item,.board,.tier,.fast{backdrop-filter:none!important}
+  .item,.tier,.fast,.board{background:rgba(36,28,60,.9)}
+  .nav-line span{display:none}.nav-line{padding:8px}
+  .qr{display:none}
+}
+@media (max-width:600px){
+  .route{grid-template-columns:minmax(0,1fr)}
+  .stop{padding:4px 0 4px 60px;text-align:left}.stop .dot{left:0;top:2px;margin-left:0}
+  .items{grid-template-columns:minmax(0,1fr)}
+  .wk{grid-template-columns:2.8em repeat(7,minmax(0,1fr));gap:4px}.slot{height:42px;gap:3px}.slot i{width:6px;height:6px}
+  .mstack thead{display:none}.mstack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.mstack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.mstack td::before{content:attr(data-l);color:var(--mute);font-weight:500}
+  .law tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.law td{display:block;border:0;padding:2px 0}.law td:first-child{width:auto;font-size:12px}
+  .line-cta{display:flex;width:100%}.lc-in{flex:1;gap:10px;padding:12px 16px 12px 10px}.lc-ic{width:38px;height:38px;padding:8px}.lc-t{flex:1;min-width:0}.lc-t b{font-size:18px;white-space:nowrap}.lc-t small{font-size:11px;white-space:nowrap}
+  .cta .row{width:100%}
+  .float-line{padding:10px 14px 10px 10px}
+}
+@media (max-width:360px){.lc-ar{display:none}.lc-t b{font-size:17px}}
+</style>
+</head>
+<body>
+<canvas id="smoke" aria-hidden="true"></canvas>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav" id="nav">
+  <a href="../" class="brand"><img src="../assets/icon.jpg" alt=""><span class="en">KAZUYOSHI BABA</span></a>
+  <div class="nav-r">
+  <ul class="en">
+    <li><a href="#flow">FLOW</a></li>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#price">PRICE</a></li>
+    <li><a href="#join">JOIN</a></li>
+  </ul>
+  <a class="nav-line" href="https://lin.ee/rdwu4mE" aria-label="公式LINEで相談"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4V21l3.4-2.3c.8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z" fill="currentColor"/></svg><span>LINEで相談</span></a>
+  </div>
+</nav>
+<a class="totop" id="toTop" href="#top" aria-label="ページの上部へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="en">TOP</span></a>
+<a class="float-line" href="https://lin.ee/rdwu4mE" aria-label="公式LINEで相談"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4V21l3.4-2.3c.8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z" fill="currentColor"/></svg>LINEで相談</a>
+
+<header class="hero" id="top">
+  <div class="hero-back" aria-hidden="true"></div>
+  <div class="stack" id="stack">
+    <div class="lyr" style="--d:0"><picture><source media="(max-width:860px)" srcset="../assets/hero-m-0.jpg"><img src="../assets/hero-0.jpg" alt="蝶の羽とフードの人物のサイケデリックなビジュアル" fetchpriority="high"></picture></div>
+    <div class="lyr" style="--d:1"><picture><source media="(max-width:860px)" srcset="../assets/hero-m-1.webp"><img src="../assets/hero-1.webp" alt=""></picture></div>
+    <div class="lyr" style="--d:2"><picture><source media="(max-width:860px)" srcset="../assets/hero-m-2.webp"><img src="../assets/hero-2.webp" alt=""></picture></div>
+    <div class="lyr" style="--d:3"><picture><source media="(max-width:860px)" srcset="../assets/hero-m-3.webp"><img src="../assets/hero-3.webp" alt=""></picture></div>
+    <div class="lyr" style="--d:4"><picture><source media="(max-width:860px)" srcset="../assets/hero-m-4.webp"><img src="../assets/hero-4.webp" alt=""></picture></div>
+    <div class="lyr" style="--d:5"><picture><source media="(max-width:860px)" srcset="../assets/hero-m-5.webp"><img src="../assets/hero-5.webp" alt=""></picture></div>
+    <div class="lyr glow" style="--d:6"><picture><source media="(max-width:860px)" srcset="../assets/hero-m-6.webp"><img src="../assets/hero-6.webp" alt=""></picture></div>
+    <div class="lyr" style="--d:7"><picture><source media="(max-width:860px)" srcset="../assets/hero-m-7.webp"><img src="../assets/hero-7.webp" alt=""></picture></div>
+    <div class="lyr glow" style="--d:8"><picture><source media="(max-width:860px)" srcset="../assets/hero-m-8.webp"><img src="../assets/hero-8.webp" alt=""></picture></div>
+    <div class="lyr glow" style="--d:9"><picture><source media="(max-width:860px)" srcset="../assets/hero-m-9.webp"><img src="../assets/hero-9.webp" alt=""></picture></div>
+  </div>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+   <div class="hero-main">
+    <span class="kicker en"><b></b>SOMME Auto Publishing Program</span>
+    <h1 class="ja">オリジナルの動画を自動出稿して、<span class="l2">世界を共に</span>目指しませんか？</h1>
+    <p class="lead">作った動画を、YouTube・Instagramリール・TikTokの3媒体へ1日3本ずつ予約投稿。その仕組みは早々に完成します。あとは作品をつくるだけ。</p>
+    <div class="tiers-mini">
+      <div class="tm now"><b>¥50,000</b><small>先着30名まで（税込）</small></div>
+      <div class="tm"><b>¥100,000</b><small>31〜50名（税込）</small></div>
+      <div class="tm"><b>¥300,000</b><small>51〜100名（税込）</small></div>
+    </div>
+    <div class="hero-cta">
+      <a class="line-cta" href="https://lin.ee/rdwu4mE"><span class="lc-in"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4V21l3.4-2.3c.8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z" fill="currentColor"/></svg><span class="lc-t"><b>公式LINEで相談する</b><small>友だち追加して「相談希望」と送るだけ</small></span><span class="lc-ar" aria-hidden="true">→</span></span></a>
+      <a class="btn btn-ghost" href="../">ポートフォリオを見る</a>
+    </div>
+   </div>
+  </div>
+  <div class="scroll-cue en">SCROLL</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track marker" id="marq"></div></div>
+
+<section id="flow">
+  <div class="wrap">
+    <div class="sec-head reveal"><div>
+      <div class="sec-label en">01 — THE FLOW</div>
+      <h2 class="sec-title marker h3d">Build Flow</h2>
+      <p class="sub-ja">構築の流れは、この6ステップだけ。</p>
+    </div></div>
+    <p class="intro reveal">私のポートフォリオとサイケデリック・ショートの毎日投稿も、この流れで回しています。人がやるのは「作る」と「選ぶ」。下書き・説明文・予約は、仕組みとAIに任せます。</p>
+    <div class="route">
+      <div class="stop" style="--c:var(--pink)"><span class="dot">1</span><h3>AIで企画</h3><p>週1回、7日分21本の企画を作る</p><span class="who">GEMINI × CHATGPT × CLAUDE</span></div>
+      <div class="stop" style="--c:var(--amber)"><span class="dot">2</span><h3>制作</h3><p>縦型・60秒以内で書き出す</p><span class="who">YOU</span></div>
+      <div class="stop" style="--c:var(--lime)"><span class="dot">3</span><h3>保存</h3><p>決めた名前でドライブへ</p><span class="who">GOOGLE DRIVE</span></div>
+      <div class="stop" style="--c:var(--cyan)"><span class="dot">4</span><h3>予約</h3><p>3媒体へまとめて予約投稿</p><span class="who">AUTO</span></div>
+      <div class="stop" style="--c:var(--violet)"><span class="dot">5</span><h3>ポートフォリオ</h3><p>作品を1ページの名刺に</p><span class="who">LP</span></div>
+      <div class="stop" style="--c:var(--pink)"><span class="dot">6</span><h3>振り返り</h3><p>週15分、数字を見て次へ</p><span class="who">AI × YOU</span></div>
+    </div>
+    <div class="fast reveal"><b>Fast Setup</b><span>仕組みづくりは早々に完成します。あとは作品をつくるだけです。</span></div>
+  </div>
+</section>
+
+<section id="weekly">
+  <div class="wrap">
+    <div class="sec-head reveal"><div>
+      <div class="sec-label en">02 — WEEKLY 21</div>
+      <h2 class="sec-title marker h3d">Weekly 21</h2>
+      <p class="sub-ja">1回の予約で、1週間21本が3媒体へ。</p>
+    </div></div>
+    <div class="board reveal" aria-label="1週間21本の予約投稿の図">
+      <div class="bhead"><span>時間帯は例です。投稿時間は参加者ごとに決めます。</span><span class="legend"><span><i style="background:var(--pink)"></i>YouTubeショート</span><span><i style="background:var(--cyan)"></i>Instagramリール</span><span><i style="background:var(--amber)"></i>TikTok</span></span></div>
+      <div class="wk" id="wk"></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="portrait reveal" id="portrait">
+      <div class="ring2"></div>
+      <div class="disc"><img src="../assets/icon.jpg" alt="馬場和義"></div>
+      <div class="hex"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2.5" aria-hidden="true">
+        <polygon points="50,18 78,34 78,66 50,82 22,66 22,34"/><line x1="50" y1="18" x2="50" y2="4"/><line x1="78" y1="34" x2="91" y2="27"/>
+        <line x1="78" y1="66" x2="91" y2="73"/><line x1="22" y1="66" x2="9" y2="73"/><line x1="22" y1="34" x2="9" y2="27"/><line x1="50" y1="82" x2="50" y2="96"/>
+        <line x1="30" y1="38" x2="30" y2="62"/><line x1="70" y1="38" x2="70" y2="62"/></svg></div>
+    </div>
+    <div class="reveal">
+      <div class="sec-label en">03 — ABOUT</div>
+      <h3>馬場和義 <span class="jn en">Kazuyoshi Baba</span></h3>
+      <p>会社員を辞めて約15年、独立して活動しています。映像・Web・ビジネスをすべて一人で手がけ、ひとりでどこまで行けるかを試し続けています。</p>
+      <p>サイケデリック映像シリーズ「Psychedelic Trip」をほぼ毎日公開中。このプログラムでお伝えする仕組みは、私自身が毎日使っている仕組みそのものです。</p>
+      <div class="pillars">
+        <a class="pillar tilt" href="../"><i>🦋</i><div><b class="en">Portfolio — Psychedelic Trip</b><small>この仕組みで作ったポートフォリオ</small></div><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="glare"></span></a>
+        <a class="pillar tilt" href="https://www.youtube.com/@kazuyoshi_baba" target="_blank" rel="noopener"><i>▶</i><div><b class="en">YouTube — Psychedelia</b><small>没入型サイケデリック映像</small></div><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="glare"></span></a>
+        <a class="pillar tilt" href="https://somme.shop/F24s/" target="_blank" rel="noopener"><i>⚗️</i><div><b class="en">F24s — Freelance 24 School</b><small>会社員からの独立を学ぶスクール</small></div><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="glare"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="wrap">
+    <div class="sec-head reveal"><div>
+      <div class="sec-label en">04 — PROGRAM</div>
+      <h2 class="sec-title marker h3d">What You Get</h2>
+      <p class="sub-ja">参加費に含まれるもの</p>
+    </div></div>
+    <div class="items">
+      <div class="item tilt"><i>01</i><span class="tag">INCLUDED</span><h3>自動化構築の教科書</h3><p>AIでの企画から3媒体の予約、振り返りまでの手順書。指示文のひな形つき。</p><span class="glare"></span></div>
+      <div class="item tilt"><i>02</i><span class="tag">INCLUDED</span><h3>1年間の質問無制限</h3><p>つまずいた所は、期間中なら何度でも質問できます。</p><span class="glare"></span></div>
+      <div class="item tilt"><i>03</i><span class="tag">INCLUDED</span><h3>3媒体・1日3本の予約運用</h3><p>YouTube・リール・TikTokへ、無理なく出し続ける流れを身につけます。</p><span class="glare"></span></div>
+      <div class="item tilt"><i>04</i><span class="tag">INCLUDED</span><h3>ポートフォリオLPの作り方</h3><p>私のポートフォリオのように、作品とアカウントを1ページにまとめます。</p><span class="glare"></span></div>
+      <div class="item tilt"><i>05</i><span class="tag">OPTIONAL</span><h3>共同チャンネル・グループ展・懇親会</h3><p>参加クリエイターで世界に向けて発信します。参加は任意、実費は企画ごとにご案内。</p><span class="glare"></span></div>
+      <div class="item tilt"><i>06</i><span class="tag opt">OPTION ・ 月3万円</span><h3>ポートフォリオLP制作代行</h3><p>作る時間がない方は、SOMMEが制作と更新をお受けします。</p><span class="glare"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="sec-head reveal"><div>
+      <div class="sec-label en">05 — PRICE</div>
+      <h2 class="sec-title marker h3d">Price</h2>
+      <p class="sub-ja">先着順。人数が増えるほど価格が上がります。</p>
+    </div></div>
+    <div class="tiers">
+      <div class="tier tilt now"><span class="badge">NOW</span><div class="cap">TIER 1</div><div class="who2">先着30名まで</div><div class="yen">¥50,000</div><span class="tax">1年間・税込</span><span class="glare"></span></div>
+      <div class="tier tilt"><div class="cap">TIER 2</div><div class="who2">31〜50名</div><div class="yen">¥100,000</div><span class="tax">1年間・税込</span><span class="glare"></span></div>
+      <div class="tier tilt"><div class="cap">TIER 3</div><div class="who2">51〜100名</div><div class="yen">¥300,000</div><span class="tax">1年間・税込</span><span class="glare"></span></div>
+    </div>
+    <div class="two">
+      <div class="reveal">
+        <p class="intro">お申し込み時点の価格が適用されます。参加費のほか、AIツール代が毎月かかります。AIツールは各社へ直接お支払いください。</p>
+        <div class="scroll"><table class="tbl mstack">
+          <thead><tr><th>費用</th><th>金額</th><th>必須か</th></tr></thead>
+          <tbody>
+            <tr><td data-l="費用">参加費（1年間）</td><td class="n" data-l="金額">上の表のとおり</td><td data-l="必須か">必須</td></tr>
+            <tr><td data-l="費用">AIツール（Google・ChatGPT・Claude）</td><td class="n" data-l="金額">月1〜2万円の目安</td><td data-l="必須か">必須</td></tr>
+            <tr><td data-l="費用">2年目以降の更新</td><td class="n" data-l="金額">入会時と同額</td><td data-l="必須か">任意・自動更新なし</td></tr>
+            <tr><td data-l="費用">ポートフォリオLP制作代行</td><td class="n" data-l="金額">月3万円</td><td data-l="必須か">任意</td></tr>
+            <tr><td data-l="費用">共同企画・懇親会の実費</td><td class="n" data-l="金額">企画ごとに告知</td><td data-l="必須か">任意</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="reveal">
+        <div class="sec-label en">FOR YOU?</div>
+        <div class="fit">
+          <div>自分の作品を、言葉の壁を越えて世界に届けたい</div>
+          <div>作るのは好きだが、投稿作業に時間を取られている</div>
+          <div>ほかのクリエイターと共同制作や展示をしたい</div>
+          <div class="no">すぐに確実な収入がほしい</div>
+          <div class="no">他人の動画の転載や、AIで似た動画を量産して稼ぎたい</div>
+          <div class="no">月1〜2万円のAIツール代が負担になる</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="sec-head reveal"><div>
+      <div class="sec-label en">06 — JOIN</div>
+      <h2 class="sec-title marker h3d">How To Join</h2>
+      <p class="sub-ja">相談しただけで申し込みになることはありません。</p>
+    </div></div>
+    <div class="two">
+      <ol class="steps reveal">
+        <li><div>公式LINEで「相談希望」と送る</div></li>
+        <li><div>オンラインで30分ほどの個別相談</div></li>
+        <li><div>案内資料と利用規約を受け取る</div></li>
+        <li><div>申込みフォームで料金と解約条件を確認して申し込む</div></li>
+        <li><div>銀行振込でお支払い</div></li>
+        <li><div>入金確認後3営業日以内に、教科書と質問窓口をご案内</div></li>
+      </ol>
+      <div class="warn reveal">
+        <h3>収益は保証しません</h3>
+        <ul>
+          <li>再生数、登録者数、収益化審査の通過、収入額はいずれも約束しません。</li>
+          <li>YouTubeは、量産型や繰り返しの多い動画を収益化の対象外にしています。似た動画の大量投稿はスパムとして禁止されています。</li>
+          <li>各SNSの規約や予約投稿の仕様は、予告なく変わることがあります。</li>
+          <li>参加費は、仕事や報酬の紹介と引き換えではありません。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap reveal">
+    <div class="sec-label en">07 — FAQ</div>
+    <h2 class="sec-title marker h3d">FAQ</h2>
+    <details><summary>動画制作が初めてでも参加できますか。</summary><p>参加できます。ただし本プログラムは作品を出す仕組みが中心で、制作技術そのものの講座ではありません。</p></details>
+    <details><summary>仕組みはどのくらいで完成しますか。</summary><p>早々に完成します。かかる期間は、お持ちのアカウントや作品の準備状況によって変わります。</p></details>
+    <details><summary>価格はいつ変わりますか。</summary><p>参加者が30名に達した時点で10万円、50名に達した時点で30万円になります。お申し込み時点の価格が適用され、上限は100名です。</p></details>
+    <details><summary>AIツールは3つとも必要ですか。</summary><p>教科書はGoogle・ChatGPT・Claudeを使う前提で書いています。すでに契約中のものがあればそのまま使えます。</p></details>
+    <details><summary>1年後に自動で更新されますか。</summary><p>自動更新はありません。更新を希望する方だけ、改めてお申し込みください（入会時と同額、税込）。</p></details>
+    <details><summary>共同チャンネルで収益が出たらどうなりますか。</summary><p>企画ごとに、著作権と収益の分け方を書面で取り決めてから始めます。</p></details>
+    <details><summary>途中でやめた場合、返金はありますか。</summary><p>サービスの性質上、お客様都合によるキャンセル・返金はお受けしておりません。ただし、法律によりクーリング・オフや中途解約が認められる場合は、その定めに従います。</p></details>
+  </div>
+</section>
+
+<section id="legal">
+  <div class="wrap reveal">
+    <div class="sec-label en">08 — LEGAL</div>
+    <p class="sub-ja" style="margin-bottom:14px">特定商取引法に基づく表記</p>
+    <div class="scroll"><table class="tbl law">
+      <tbody>
+        <tr><td>事業者名</td><td>SOMME合同会社</td></tr>
+        <tr><td>代表者または責任者</td><td>馬場和義</td></tr>
+        <tr><td>所在地</td><td>和歌山県和歌山市北野336-2</td></tr>
+        <tr><td>電話番号</td><td>090-8211-3847</td></tr>
+        <!--MAILROW-->
+        <tr><td>お問い合わせ</td><td><a href="https://lin.ee/rdwu4mE">公式LINE（lin.ee/rdwu4mE）</a></td></tr>
+        <tr><td>販売価格</td><td>参加費（1年間・税込）：先着30名まで5万円、31〜50名は10万円、51〜100名は30万円。お申し込み時点の価格を適用します。2年目以降の更新は入会時と同額（任意）。ポートフォリオLP制作代行は月額3万円（任意）</td></tr>
+        <tr><td>価格以外の負担</td><td>AIツール利用料（月1〜2万円の目安、各社へ直接支払い）、振込手数料、共同企画・懇親会の実費</td></tr>
+        <tr><td>支払時期・方法</td><td>銀行振込のみ。お申し込み後にご案内する口座へお振込みください。入金確認後にサービスを開始します（振込手数料はお客様負担）</td></tr>
+        <tr><td>提供時期</td><td>入金確認後、3営業日以内に教科書と質問窓口をご案内</td></tr>
+        <tr><td>提供期間</td><td>開始日から1年間。更新は任意で、自動更新なし</td></tr>
+        <tr><td>申込みの撤回・解除</td><td>サービスの性質上、お申し込み後のお客様都合によるキャンセル・返金はお受けしておりません。ただし、法律によりクーリング・オフや中途解約が認められる場合は、その定めに従います。</td></tr>
+        <tr><td>販売数量の制限</td><td>100名まで</td></tr>
+        <tr><td>動作環境</td><td>パソコン（Windows または Mac）、インターネット回線、Googleアカウント</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="cta" id="subscribe">
+  <div class="wrap reveal">
+    <div class="sec-label en" style="justify-content:center">09 — JOIN THE TRIP</div>
+    <h2 class="marker h3d">Join <span>The Trip</span></h2>
+    <p class="lead2">まずは公式LINEで、あなたの作品を見せてください。</p>
+    <div class="row">
+      <a class="line-cta" href="https://lin.ee/rdwu4mE"><span class="lc-in"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4V21l3.4-2.3c.8.2 1.7.3 2.6.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z" fill="currentColor"/></svg><span class="lc-t"><b>公式LINEで相談する</b><small>友だち追加して「相談希望」と送るだけ</small></span><span class="lc-ar" aria-hidden="true">→</span></span></a>
+      <img class="qr" src="line_qr.png" alt="公式LINEのQRコード" width="112" height="112">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="en">© <span id="yr"></span> SOMME合同会社 / KAZUYOSHI BABA</span>
+  <span><a href="../">Portfolio</a> ・ <a href="https://somme.shop/">SOMME</a> ・ <a href="https://somme.shop/privacy-policy/">プライバシーポリシー</a></span>
+</footer>
+
+<script>
+(function(){
+var $ = function(s){return document.querySelector(s)};
+var $$ = function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var AMP = matchMedia("(prefers-reduced-motion:reduce)").matches ? .5 : 1;
+var fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+var ptr = {x:0,y:0,sx:0,sy:0,active:false};
+addEventListener("pointermove", function(e){ if (e.pointerType !== "mouse") return; ptr.x = e.clientX/innerWidth*2-1; ptr.y = e.clientY/innerHeight*2-1; ptr.active = true; }, {passive:true});
+
+var smoke = $("#smoke"), gl = null, drawSmoke = function(){};
+try { gl = smoke.getContext("webgl", {antialias:false, powerPreference:"low-power"}); } catch(_){}
+function initSmoke(){
+  var vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+  var fs = "precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;"+
+  "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}"+
+  "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}"+
+  "float fbm(vec2 p){float v=0.,a=.5;mat2 R=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){v+=a*n(p);p=R*p*2.02;a*=.5;}return v;}"+
+  "vec3 pal(float x){return .55+.45*cos(6.2831*(x+vec3(0.,.33,.67)));}"+
+  "void main(){vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;vec2 p=uv*2.2+vec2(0.,s*.35)+m*.25;"+
+  "vec2 q=vec2(fbm(p+t*.06),fbm(p+vec2(5.2,1.3)-t*.05));"+
+  "vec2 w=vec2(fbm(p+3.5*q+vec2(1.7,9.2)+t*.09),fbm(p+3.5*q+vec2(8.3,2.8)-t*.07));"+
+  "float f=fbm(p+3.8*w);vec3 c=pal(f*1.3+length(w)*.9+t*.025+s*.08);"+
+  "c=mix(c,vec3(1.,.2,.85),.18*smoothstep(.6,1.,w.x));"+
+  "float wisp=pow(smoothstep(.3,.9,f)*(.45+.9*w.y*w.y),1.35);"+
+  "vec3 col=c*wisp*1.75+vec3(.55,.2,1.)*.12*q.y+vec3(.05,.03,.1);col*=1.-.4*dot(uv*.75,uv*.75);gl_FragColor=vec4(col,1.);}";
+  function sh(type, src){ var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+  var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
+  gl.useProgram(pr);
+  var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  var ur = gl.getUniformLocation(pr,"r"), ut = gl.getUniformLocation(pr,"t"), um = gl.getUniformLocation(pr,"m"), us = gl.getUniformLocation(pr,"s");
+  var SCALE = Math.min(devicePixelRatio || 1, 2) * (innerWidth < 700 ? .32 : .5);
+  function size(){ var w = Math.max(2, innerWidth*SCALE|0), hh = Math.max(2, innerHeight*SCALE|0);
+    if (Math.abs(w - smoke.width) > 4 || Math.abs(hh - smoke.height) > 40) { smoke.width = w; smoke.height = hh; gl.viewport(0,0,w,hh); } }
+  smoke.width = smoke.height = 0; size(); addEventListener("resize", size);
+  drawSmoke = function(time){ gl.uniform2f(ur, smoke.width, smoke.height); gl.uniform1f(ut, time); gl.uniform2f(um, ptr.sx, -ptr.sy); gl.uniform1f(us, scrollY/innerHeight); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+  return true;
+}
+var smokeOK = false; try { smokeOK = !!gl && initSmoke(); } catch(_){}
+if (!smokeOK) { smoke.remove(); document.body.insertAdjacentHTML("afterbegin", '<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>'); }
+
+var dust = $("#dust"), dc = dust.getContext("2d");
+var COLS = ["255,43,214","25,227,255","182,255,46","255,178,26","139,61,255","255,255,255"];
+var sprites = COLS.map(function(c){ var s = document.createElement("canvas"); s.width = s.height = 64; var x = s.getContext("2d");
+  var g = x.createRadialGradient(32,32,0,32,32,32); g.addColorStop(0,"rgba("+c+",1)"); g.addColorStop(.25,"rgba("+c+",.55)"); g.addColorStop(1,"rgba("+c+",0)"); x.fillStyle = g; x.fillRect(0,0,64,64); return s; });
+var parts = [];
+function sizeDust(){ var dpr = Math.min(devicePixelRatio||1,2); dust.width = innerWidth*dpr; dust.height = innerHeight*dpr; dc.setTransform(dpr,0,0,dpr,0,0);
+  var N = innerWidth < 700 ? 34 : 64; parts = [];
+  for (var i=0;i<N;i++){ var z = Math.pow(Math.random(),1.6)*2.2+.25; parts.push({x:Math.random()*innerWidth, y:Math.random()*innerHeight, z:z, c:sprites[Math.random()*sprites.length|0], ph:Math.random()*6.28, v:.15+Math.random()*.35}); } }
+sizeDust(); addEventListener("resize", sizeDust);
+function drawDust(time){ dc.clearRect(0,0,innerWidth,innerHeight); var H = innerHeight+120;
+  for (var i=0;i<parts.length;i++){ var p = parts[i]; p.y -= p.v*p.z*.6;
+    var x = p.x + ptr.sx*p.z*30 + Math.sin(time*.5+p.ph)*12*p.z;
+    var y = ((p.y - scrollY*p.z*.45) % H + H) % H - 60 + ptr.sy*p.z*18;
+    var r = 3 + p.z*p.z*9;
+    dc.globalAlpha = p.z > 1.6 ? .22 : .25 + .45*Math.min(p.z,1)*(.6+.4*Math.sin(time*2+p.ph));
+    dc.drawImage(p.c, x-r, y-r, r*2, r*2); }
+  dc.globalAlpha = 1; }
+
+var hero = $("#top"), heroH = hero.offsetHeight; addEventListener("resize", function(){ heroH = hero.offsetHeight; });
+var tiltX = 0, tiltY = 0;
+addEventListener("deviceorientation", function(e){ if (e.gamma == null) return; tiltX = Math.max(-1, Math.min(1, e.gamma/25)); tiltY = Math.max(-1, Math.min(1, (e.beta-45)/25)); }, {passive:true});
+function updHero(time){
+  var swx = Math.sin(time*.42)*.6 + Math.sin(time*.17+1.3)*.3, swy = Math.cos(time*.33)*.5 + Math.sin(time*.21+.7)*.25;
+  var tx = swx*AMP + (ptr.active ? ptr.x*.7 : tiltX*.7), ty = swy*AMP + (ptr.active ? ptr.y*.7 : tiltY*.7);
+  hero.style.setProperty("--ax", ((Math.sin(time*.38)*26 + Math.sin(time*.13)*10)*AMP).toFixed(2));
+  hero.style.setProperty("--ay", ((Math.cos(time*.31)*14 + Math.sin(time*.19+2)*6)*AMP).toFixed(2));
+  hero.style.setProperty("--ar", (Math.sin(time*.23)*.8*AMP).toFixed(3));
+  ptr.sx += (tx - ptr.sx)*.06; ptr.sy += (ty - ptr.sy)*.06;
+  var p = Math.min(1, Math.max(0, scrollY/heroH));
+  if (p < 1) { hero.style.setProperty("--mx", ptr.sx.toFixed(4)); hero.style.setProperty("--my", ptr.sy.toFixed(4)); hero.style.setProperty("--p", p.toFixed(4)); }
+}
+var m = navigator.userAgent.match(/OS (\d+)_\d+.*like Mac OS X/); if (m && +m[1] < 17) document.documentElement.classList.add("flat3d");
+
+function tilt(el, max){ if (!fine || el._tilt) return; el._tilt = 1;
+  el.addEventListener("pointermove", function(e){ var r = el.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
+    el.style.setProperty("--ry", ((x-.5)*max)+"deg"); el.style.setProperty("--rx", ((.5-y)*max)+"deg"); el.style.setProperty("--gx", (x*100)+"%"); el.style.setProperty("--gy", (y*100)+"%"); });
+  el.addEventListener("pointerleave", function(){ el.style.setProperty("--rx","0deg"); el.style.setProperty("--ry","0deg"); }); }
+$$(".tilt").forEach(function(el){ tilt(el, 10); });
+
+var portrait = $("#portrait"), about = $("#about");
+if (fine) about.addEventListener("pointermove", function(e){ var r = portrait.getBoundingClientRect();
+  portrait.style.setProperty("--px", Math.max(-1, Math.min(1, (e.clientX-(r.left+r.width/2))/r.width)));
+  portrait.style.setProperty("--py", Math.max(-1, Math.min(1, (e.clientY-(r.top+r.height/2))/r.height))); });
+about.addEventListener("pointerleave", function(){ portrait.style.setProperty("--px",0); portrait.style.setProperty("--py",0); });
+function updOrb(t){ if (fine) return; portrait.style.setProperty("--px", (Math.sin(t*.5)*.7).toFixed(3)); portrait.style.setProperty("--py", (Math.cos(t*.37)*.6).toFixed(3)); }
+
+var words = ["Auto Publishing","3 Platforms","21 / Week","Original Works","World Wide","Psychedelic Trip"];
+$("#marq").innerHTML = words.concat(words).map(function(w){ return "<span>"+w+"</span>"; }).join("");
+
+var days = ["月","火","水","木","金","土","日"], times = ["12:00","20:00","23:30"], cols = ["var(--pink)","var(--cyan)","var(--amber)"];
+var wk = $("#wk"), h = "<div></div>" + days.map(function(d){ return '<div class="d">'+d+"</div>"; }).join("");
+times.forEach(function(t, r){ h += '<div class="t">'+t+"</div>"; days.forEach(function(d, c){ h += '<div class="slot" data-i="'+(c*3+r)+'">' + cols.map(function(x){ return '<i style="background:'+x+';color:'+x+'"></i>'; }).join("") + "</div>"; }); });
+wk.innerHTML = h;
+var slots = $$("#wk .slot").sort(function(a,b){ return a.dataset.i - b.dataset.i; }), k = 0;
+setInterval(function(){ var s = slots[k % 21]; s.classList.remove("hit"); void s.offsetWidth; s.classList.add("hit"); k++; }, 650);
+
+var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold:.12});
+$$(".reveal").forEach(function(el){ io.observe(el); });
+function stagger(sel, step){ $$(sel).forEach(function(el, i){ el.classList.add("reveal"); el.style.setProperty("--rd", (i%8*step).toFixed(2)+"s"); io.observe(el); }); }
+["#flow .stop", "#program .item", "#price .tier", "#about .pillar", ".fit div", "ol.steps li", "#faq details"].forEach(function(s){ stagger(s, .09); });
+$$(".hero-main > *").forEach(function(el, i){ el.classList.add("reveal"); el.style.setProperty("--rd", (.25+i*.16).toFixed(2)+"s"); setTimeout(function(){ el.classList.add("in"); }, 60); });
+
+var heads3d = $$(".h3d");
+function syncHeadText(){ heads3d.forEach(function(el){ el.setAttribute("data-text", el.innerText); }); }
+syncHeadText(); addEventListener("resize", syncHeadText);
+function updHeads(){ var vh = innerHeight;
+  heads3d.forEach(function(el){ var r = el.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh+50) return;
+    var c = (r.top + r.height/2)/vh, hp = Math.max(-1, Math.min(1, (c-.5)*2.2));
+    el.style.setProperty("--hp", hp.toFixed(3)); el.style.setProperty("--ey", (1-hp*.9).toFixed(3)); el.style.setProperty("--ex", (ptr.sx*.8).toFixed(3));
+    el.style.setProperty("--shine", (150-(1-c)*220).toFixed(1)+"%"); }); }
+
+function textW(el){ var r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; }
+function fitHeads(){ $$(".sec-title,.cta h2").forEach(function(el){ el.style.fontSize = ""; if (innerWidth > 860) return;
+  var avail = el.clientWidth - 3, fs = parseFloat(getComputedStyle(el).fontSize);
+  for (var i=0;i<4;i++){ var w = textW(el); if (!w) break; fs = Math.min(72, fs*avail/w); el.style.fontSize = fs.toFixed(1)+"px"; }
+  while (textW(el) > avail && fs > 14) { fs -= .5; el.style.fontSize = fs+"px"; } }); }
+fitHeads(); addEventListener("resize", fitHeads); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitHeads(); syncHeadText(); });
+
+var nav = $("#nav"), toTop = $("#toTop");
+addEventListener("scroll", function(){ nav.classList.toggle("scrolled", scrollY > 40); toTop.classList.toggle("show", scrollY > innerHeight*.8); }, {passive:true});
+$("#yr").textContent = new Date().getFullYear();
+
+var t0 = performance.now();
+function loop(now){ var t = (now - t0)/1000;
+  try { updHero(t); } catch(_){}
+  try { updHeads(); updOrb(t); } catch(_){}
+  if (!document.hidden) { try { drawSmoke(t); } catch(_){} try { drawDust(t); } catch(_){} }
+  requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
